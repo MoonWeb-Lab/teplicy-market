@@ -109,7 +109,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
       />
 
       {/* Architectural Dark Navy Header Banner */}
-      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-11">
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-9">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
             <Link to="/" className="hover:text-[#22D3EE]">Главная</Link>
@@ -174,7 +174,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
       </section>
 
       {/* Main Workspace: Single unified Sticky Sidebar Left + 2-Col Products Right */}
-      <section id="catalog-grid" className="bg-[#F8FAFC] py-6 sm:py-12">
+      <section id="catalog-grid" data-surface="light" className="bg-[#F8FAFC] py-6 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
             <aside className="hidden lg:sticky lg:top-36 lg:col-span-3 lg:block">
@@ -266,7 +266,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
                 </div>
               ) : (
                 <>
-                  <div className="mb-4 flex items-center justify-between text-xs font-semibold text-[#64748B]">
+                  <div className="mb-3 flex items-center justify-between text-xs font-semibold text-[#64748B]">
                     <span>Позиций в разделе: {items.length}</span>
                     {search.trim() && (
                       <button

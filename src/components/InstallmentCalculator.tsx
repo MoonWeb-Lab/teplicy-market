@@ -68,7 +68,7 @@ export function InstallmentCalculator() {
   ];
 
   return (
-    <section id="rassrochka" className="scroll-mt-24 border-y border-[#E2E8F0] bg-[#F1F5F9] py-8 sm:py-14 lg:py-16">
+    <section id="rassrochka" className="scroll-mt-24 border-y border-[#E2E8F0] bg-[#F1F5F9] py-8 sm:py-10 lg:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Left column */}

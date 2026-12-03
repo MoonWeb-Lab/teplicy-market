@@ -38,9 +38,9 @@ export function Footer() {
 
   return (
     <footer id="contacts" className="scroll-mt-24 border-t border-[#1E293B] bg-[#0F172A] text-[#E2E8F0]">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         {/* Flat upper showcase row without wrapper card */}
-        <div className="flex flex-col justify-between gap-5 border-b border-[#1E293B] pb-6 sm:gap-6 sm:pb-8 lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#1E293B] pb-6 lg:flex-row lg:items-center">
           <div className="max-w-lg space-y-3">
             <Link to="/" className="inline-flex items-center gap-3 text-white">
               <img
@@ -108,7 +108,7 @@ export function Footer() {
         </div>
 
         {/* Lower 3-column directory */}
-        <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 md:grid-cols-3 lg:gap-12">
+        <div className="mt-6 grid gap-6 sm:mt-7 sm:gap-8 md:grid-cols-3 lg:gap-10">
           <div className="space-y-3">
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#22D3EE]">
               Каталог и условия
@@ -177,7 +177,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#1E293B] pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center">
+        <div className="mt-7 flex flex-col items-start justify-between gap-3 border-t border-[#1E293B] pt-5 text-xs text-[#94A3B8] sm:mt-8 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {footerCfg.copyrightText}</p>
           <p>{footerCfg.deliveryNote}</p>
         </div>

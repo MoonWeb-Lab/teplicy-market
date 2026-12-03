@@ -107,3 +107,8 @@
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
 }
+
+/* Prevent double vertical padding when two #F8FAFC sections sit consecutively */
+section[data-surface="light"] + section[data-surface="light"] {
+  padding-top: 0;
+}

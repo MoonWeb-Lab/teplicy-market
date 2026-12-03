@@ -77,9 +77,9 @@ export function HomePage() {
       />
 
       {/* Light Editorial Split Showroom Hero */}
-      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-6 sm:py-12 lg:py-14">
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-6 sm:py-10 lg:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left column */}
             <motion.div
               variants={reduceMotion ? undefined : STAGGER_CONTAINER}
@@ -199,7 +199,7 @@ export function HomePage() {
       </section>
 
       {/* Dark Architectural Standards Strip */}
-      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-10">
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid divide-y divide-[#1E293B] sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:grid-cols-4 lg:gap-8">
             {benefits.map((b, i) => {
@@ -229,7 +229,7 @@ export function HomePage() {
       </section>
 
       {/* Compact Directory Index Cards */}
-      <section id="catalog" className="scroll-mt-24 bg-[#F8FAFC] py-8 sm:py-14 lg:py-16">
+      <section id="catalog" data-surface="light" className="scroll-mt-24 bg-[#F8FAFC] py-8 sm:py-10 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
             <div>

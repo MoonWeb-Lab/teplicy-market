@@ -48,7 +48,7 @@ export function InstallationTable() {
   const activeTab = INSTALL_TABS.find((t) => t.id === activeTabId) ?? INSTALL_TABS[0];
 
   return (
-    <section id="installation" className="scroll-mt-24 bg-[#F8FAFC] py-8 sm:py-14 lg:py-16">
+    <section id="installation" data-surface="light" className="scroll-mt-24 bg-[#F8FAFC] py-8 sm:py-10 lg:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left column */}

@@ -4,8 +4,12 @@ import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../typ
 import { verifyAdminPin } from '../utils/adminAuth';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'teplicy_market_catalog_v3';
-const LEGACY_STORAGE_KEYS = ['teplicy_market_catalog_v1', 'teplicy_market_catalog_v2'];
+const STORAGE_KEY = 'teplicy_market_catalog_v4';
+const LEGACY_STORAGE_KEYS = [
+  'teplicy_market_catalog_v1',
+  'teplicy_market_catalog_v2',
+  'teplicy_market_catalog_v3',
+];
 const CART_KEY = 'teplicy_market_cart_v1';
 
 export interface DetailsSelection {

@@ -77,7 +77,7 @@ test.describe('Теплицы-маркет E2E verification', () => {
     const tiktokHref = await page.locator('footer a[href*="tiktok.com"]').getAttribute('href');
     expect(tiktokHref).toBe('https://www.tiktok.com/@tepliza123?_r=1');
     await expect(page.locator('footer')).toContainText('Телефоны и адрес');
-    await expect(page.locator('footer')).not.toContainText('Телефоны и адрес склада');
+    await expect(page.locator('body')).not.toContainText(/склад/i);
 
     // Featured inline showcase section was removed so all products stay inside the catalog
     await expect(page.locator('#featured-greenhouses')).toHaveCount(0);

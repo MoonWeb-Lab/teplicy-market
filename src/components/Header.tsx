@@ -139,7 +139,7 @@ export function Header() {
       </div>
 
       {/* Main showroom row: brand lockup left, phone block + cart + CTA right */}
-      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3.5 sm:h-[60px] sm:gap-3 sm:px-6">
+      <div className="mx-auto flex h-[52px] max-w-7xl items-center justify-between gap-2 px-3.5 sm:h-[60px] sm:gap-3 sm:px-6">
         <Link
           to="/"
           className="flex shrink-0 items-center gap-2.5 text-[#0F172A] transition-opacity hover:opacity-85"
@@ -154,8 +154,9 @@ export function Header() {
             <span className="font-display whitespace-nowrap text-[18px] font-extrabold leading-none tracking-tight sm:text-[22px]">
               Теплицы<span className="text-[#0E7490]">-маркет</span>
             </span>
-            <span className="hidden text-[11px] font-medium text-[#64748B] sm:block">
-              Интернет-магазин · Доставка по 4 областям РБ
+            <span className="mt-0.5 text-[11px] font-medium leading-tight text-[#64748B]">
+              Интернет-магазин
+              <span className="hidden sm:inline"> · Доставка по 4 областям РБ</span>
             </span>
           </div>
         </Link>

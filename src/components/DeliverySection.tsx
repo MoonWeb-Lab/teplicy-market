@@ -1,0 +1,110 @@
+import { useState } from 'react';
+import { CalendarClock, MapPin, ShieldCheck, Truck } from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
+import { DEFAULT_DELIVERY } from '../data/defaultSiteConfig';
+
+const REGIONS = [
+  {
+    name: 'Могилевская область',
+    main: 'Могилев, Бобруйск, Осиповичи, Горки, Кричев, Быхов, Шклов',
+    extra: 'Костюковичи, Климовичи, Чаусы, Славгород, Кличев, Мстиславль, Белыничи, Чериков, Круглое, Кировск, Глуск, Хотимск',
+  },
+  {
+    name: 'Минская область',
+    main: 'Минск, Борисов, Солигорск, Молодечно, Жодино, Слуцк, Дзержинск',
+    extra: 'Вилейка, Марьина Горка, Столбцы, Смолевичи, Несвиж, Заславль, Фаниполь, Березино, Любань, Старые Дороги, Логойск, Клецк',
+  },
+  {
+    name: 'Гомельская область',
+    main: 'Гомель, Мозырь, Жлобин, Светлогорск, Речица, Калинковичи, Рогачев',
+    extra: 'Добруш, Житковичи, Хойники, Петриков, Ельск, Буда-Кошелево, Ветка, Чечерск, Наровля, Корма, Лельчицы',
+  },
+  {
+    name: 'Витебская область',
+    main: 'Витебск, Орша, Новополоцк, Полоцк, Поставы, Глубокое, Лепель',
+    extra: 'Новолукомль, Городок, Барань, Толочин, Браслав, Чашники, Миоры, Сенно, Верхнедвинск, Докшицы, Дубровно',
+  },
+];
+
+export function DeliverySection() {
+  const { catalog } = useCatalog();
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const deliveryCfg = catalog?.delivery ?? DEFAULT_DELIVERY;
+
+  return (
+    <section id="delivery" className="scroll-mt-24 border-t border-[#E3E8DE] bg-[#EFF2EB] py-8 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-2 lg:items-start">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#15803D]">
+              <Truck className="h-4 w-4" aria-hidden="true" />
+              {deliveryCfg.badgeText}
+            </span>
+            <h2 className="font-display mt-2 text-2xl font-extrabold text-[#0F241D] sm:text-4xl">
+              {deliveryCfg.title}
+            </h2>
+            <p className="mt-2.5 text-sm text-[#435247] sm:mt-3 sm:text-base">
+              {deliveryCfg.subtitle}
+            </p>
+
+            <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
+              <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
+                <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#15803D]" aria-hidden="true" />
+                <div>
+                  <h3 className="font-display text-base font-bold text-[#0F241D]">
+                    {deliveryCfg.card1Title}
+                  </h3>
+                  <p className="mt-1 text-sm text-[#435247]">
+                    {deliveryCfg.card1Text}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
+                <CalendarClock className="mt-0.5 h-6 w-6 shrink-0 text-[#C2410C]" aria-hidden="true" />
+                <div>
+                  <h3 className="font-display text-base font-bold text-[#0F241D]">
+                    {deliveryCfg.card2Title}
+                  </h3>
+                  <p className="mt-1 text-sm text-[#435247]">
+                    {deliveryCfg.card2Text}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {REGIONS.map((region) => {
+              const isOpen = Boolean(expanded[region.name]);
+              return (
+                <div
+                  key={region.name}
+                  className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs transition-shadow hover:shadow-xs"
+                >
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+                    <h3 className="font-display text-sm font-bold text-[#0F241D]">{region.name}</h3>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#435247]">
+                    {region.main}
+                    {isOpen ? `, ${region.extra}` : ''}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpanded((prev) => ({ ...prev, [region.name]: !prev[region.name] }))
+                    }
+                    className="mt-2 cursor-pointer text-xs font-semibold text-[#15803D] hover:underline"
+                  >
+                    {isOpen ? 'Скрыть список' : 'Показать все города'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

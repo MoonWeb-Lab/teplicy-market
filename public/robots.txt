@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /config.php
+Disallow: /send.php
+Disallow: /api/
+
+Sitemap: https://теплицы-маркет.бел/sitemap.xml

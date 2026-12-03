@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarClock, CheckCircle2, Layers, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import {
@@ -9,13 +9,12 @@ import {
   DEFAULT_HERO,
   DEFAULT_SEO,
 } from '../data/defaultSiteConfig';
-import { SPRING_SNAPPY, STAGGER_CONTAINER, STAGGER_ITEM } from '../lib/motion';
+import { STAGGER_CONTAINER, STAGGER_ITEM } from '../lib/motion';
 import { CallbackInlineBanner } from '../components/CallbackInlineBanner';
 import { DeliverySection } from '../components/DeliverySection';
 import { FaqSection } from '../components/FaqSection';
 import { InstallationTable } from '../components/InstallationTable';
 import { InstallmentCalculator } from '../components/InstallmentCalculator';
-import { ProductCard } from '../components/ProductCard';
 import { SeoHead } from '../components/SeoHead';
 import { assetUrl } from '../utils/assetUrl';
 
@@ -27,18 +26,10 @@ const FALLBACK_HERO_IMAGES = [
   '/images/products/tsarskaya-35m-new.jpg',
 ];
 
-const SHOWCASE_TABS = [
-  { id: 'greenhouses', label: 'Теплицы', route: '/teplicy' },
-  { id: 'frames', label: 'Каркасы и дуги', route: '/karkasy' },
-  { id: 'polycarbonate', label: 'Поликарбонат', route: '/polikarbonat' },
-  { id: 'besedki', label: 'Беседки', route: '/besedki' },
-] as const;
-
 export function HomePage() {
   const { catalog, openOrderModal } = useCatalog();
   const [fallbackIdx, setFallbackIdx] = useState(0);
   const [useFallbackHero, setUseFallbackHero] = useState(false);
-  const [activeShowcaseTab, setActiveShowcaseTab] = useState<string>('greenhouses');
   const reduceMotion = useReducedMotion();
 
   const hero = catalog?.hero ?? DEFAULT_HERO;
@@ -68,12 +59,6 @@ export function HomePage() {
       image: '/images/accessories/acc-1.jpg',
     },
   ];
-
-  const activeProducts =
-    catalog?.products.filter(
-      (p) => p.category === activeShowcaseTab && p.visible !== false
-    ) ?? [];
-  const activeTabMeta = SHOWCASE_TABS.find((t) => t.id === activeShowcaseTab) ?? SHOWCASE_TABS[0];
 
   const activeHeroSrc = useFallbackHero
     ? FALLBACK_HERO_IMAGES[fallbackIdx]
@@ -300,72 +285,6 @@ export function HomePage() {
                 </div>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Tabbed Product Showcase */}
-      <section id="featured-greenhouses" className="scroll-mt-24 bg-[#F8FAFC] pb-10 pt-2 sm:pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#E2E8F0] pb-5 lg:flex-row lg:items-end">
-            <div>
-              <h2 className="font-display text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
-                Популярные модели в наличии
-              </h2>
-              <p className="mt-1 text-sm text-[#475569]">
-                Переключайте длину или толщину прямо в карточке, итоговая цена и первый взнос пересчитываются сразу.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#E2E8F0] bg-white p-1.5">
-              {SHOWCASE_TABS.map((tab) => {
-                const active = tab.id === activeShowcaseTab;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveShowcaseTab(tab.id)}
-                    className={`relative cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
-                      active ? 'text-white' : 'text-[#475569] hover:text-[#0F172A]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="homeCatalogTab"
-                        transition={SPRING_SNAPPY}
-                        className="absolute inset-0 rounded-xl bg-[#0F172A]"
-                      />
-                    )}
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeShowcaseTab}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-              className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {activeProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="mt-6 flex justify-center">
-            <Link
-              to={activeTabMeta.route}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 py-2.5 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#0E7490] hover:text-[#0E7490]"
-            >
-              <span>Все позиции раздела «{activeTabMeta.label}»</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </section>

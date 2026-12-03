@@ -124,7 +124,7 @@ export function Footer() {
 
           <div className="space-y-3">
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#22D3EE]">
-              Телефоны и адрес склада
+              Телефоны и адрес
             </h3>
             <ul className="space-y-2 text-sm text-[#CBD5E1]">
               {phones.map((phone) => (

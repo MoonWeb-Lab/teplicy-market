@@ -71,18 +71,17 @@ test.describe('Теплицы-маркет E2E verification', () => {
     expect(h1Styles.caretColor).toBe('rgba(0, 0, 0, 0)');
     expect(h1Styles.userSelect).toBe('none');
 
-    // Verify Viber link uses URL-encoded %2B and +375259057218, and TikTok matches @tepliza123
+    // Verify Viber link uses URL-encoded %2B and +375259057218, TikTok matches @tepliza123, and footer uses "Телефоны и адрес"
     const viberHref = await page.locator('footer a[href^="viber://"]').getAttribute('href');
     expect(viberHref).toBe('viber://chat?number=%2B375259057218');
     const tiktokHref = await page.locator('footer a[href*="tiktok.com"]').getAttribute('href');
     expect(tiktokHref).toBe('https://www.tiktok.com/@tepliza123?_r=1');
+    await expect(page.locator('footer')).toContainText('Телефоны и адрес');
+    await expect(page.locator('footer')).not.toContainText('Телефоны и адрес склада');
 
-    // Verify new cache-busted Tsarskaya and Fermer photos render cleanly
-    const tsarskayaImg = page.locator('article', { hasText: 'Теплица «ЦАРСКАЯ»' }).locator('img');
-    await expect(tsarskayaImg).toBeVisible();
-    expect(await tsarskayaImg.getAttribute('src')).toContain('tsarskaya-35m-new.jpg');
-    const fermerImg = page.locator('article', { hasText: 'Теплица «ДАЧНАЯ ФЕРМЕР»' }).locator('img');
-    expect(await fermerImg.getAttribute('src')).toContain('fermer-4m-new.jpg');
+    // Featured inline showcase section was removed so all products stay inside the catalog
+    await expect(page.locator('#featured-greenhouses')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText('Популярные модели в наличии');
 
     // Verify Catalog and Contacts buttons exist in header
     await expect(page.locator('header').getByRole('button', { name: 'Каталог' }).first()).toBeVisible();
@@ -114,6 +113,12 @@ test.describe('Теплицы-маркет E2E verification', () => {
     await page.goto('/teplicy');
     await dismissCookieIfVisible(page);
     await expect(page.getByRole('heading', { level: 1, name: /Парники и теплицы из поликарбоната/i })).toBeVisible();
+
+    const tsarskayaImg = page.locator('article', { hasText: 'Теплица «ЦАРСКАЯ»' }).locator('img');
+    await expect(tsarskayaImg).toBeVisible();
+    expect(await tsarskayaImg.getAttribute('src')).toContain('tsarskaya-35m-new.jpg');
+    const fermerImg = page.locator('article', { hasText: 'Теплица «ДАЧНАЯ ФЕРМЕР»' }).locator('img');
+    expect(await fermerImg.getAttribute('src')).toContain('fermer-4m-new.jpg');
 
     const firstCard = page.locator('article').first();
     await expect(firstCard).toContainText('600 руб.');

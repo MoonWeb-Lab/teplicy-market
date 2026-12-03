@@ -65,7 +65,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-[#CBD5E1] bg-white/95 backdrop-blur-md">
       {/* Top utility ribbon: compact schedule on desktop, phones + quick buttons on mobile */}
       <div className="bg-[#0F172A] text-[11px] text-[#CBD5E1] sm:text-xs">
-        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-3.5 py-1.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-3.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-1.5">
           <div className="hidden items-center gap-4 sm:flex">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[#22D3EE]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -81,17 +81,17 @@ export function Header() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 sm:hidden">
             <a
               href={`tel:${topPhone1.replace(/[^+\d]/g, '')}`}
-              className="font-bold text-white tabular-nums transition-colors hover:text-[#22D3EE]"
+              className="text-[13px] font-bold leading-tight text-white tabular-nums transition-colors hover:text-[#22D3EE]"
             >
               {topPhone1}
             </a>
             <div className="flex items-center gap-1.5">
               <a
                 href={`tel:${topPhone2.replace(/[^+\d]/g, '')}`}
-                className="font-bold text-white tabular-nums transition-colors hover:text-[#22D3EE]"
+                className="text-[13px] font-bold leading-tight text-white tabular-nums transition-colors hover:text-[#22D3EE]"
               >
                 {topPhone2}
               </a>

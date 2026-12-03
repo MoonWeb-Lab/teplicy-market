@@ -258,7 +258,7 @@ export function OrderDrawer() {
                     )}
                     {hasPricedItems && paymentMode === 'installment' && (
                       <p className="mt-1.5 text-xs font-medium text-[#0E7490] tabular-nums">
-                        Рассрочка 0%: {firstPay} р. при получении, затем {nextPay} р. и {nextPay} р.
+                        Рассрочка 0%: {firstPay} р. после доставки на адрес, затем {nextPay} р. и {nextPay} р.
                       </p>
                     )}
                   </div>
@@ -273,7 +273,7 @@ export function OrderDrawer() {
                             paymentMode === 'full' ? 'bg-white text-[#0F172A] shadow-2xs' : 'text-[#475569]'
                           }`}
                         >
-                          После доставки
+                          После доставки на адрес
                         </button>
                         <button
                           type="button"

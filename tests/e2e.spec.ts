@@ -36,7 +36,11 @@ test.describe('Теплицы-маркет E2E verification', () => {
     // On mobile, the hero payment banner sits below the greenhouse image without covering it
     if (testInfo.project.name === 'mobile') {
       const heroBox = await heroImg.boundingBox();
-      const promoBox = await page.getByText('Оплата после доставки на адрес или рассрочка 0%').first().boundingBox();
+      const promoBox = await page
+        .locator('main')
+        .getByText('Оплата после доставки на адрес или рассрочка 0%')
+        .first()
+        .boundingBox();
       expect(heroBox).not.toBeNull();
       expect(promoBox).not.toBeNull();
       expect((promoBox?.y ?? 0) >= (heroBox?.y ?? 0) + (heroBox?.height ?? 0) - 2).toBe(true);
@@ -49,10 +53,12 @@ test.describe('Теплицы-маркет E2E verification', () => {
     await expect(page.locator('footer')).toContainText('+375 (25) 905-72-18');
     await expect(page.locator('footer')).toContainText('+375 (29) 846-65-65');
 
-    // Ensure unverified 20/40 BYN discount & removed passport promo are absent, and admin links are hidden
+    // Ensure unverified 20/40 BYN discount & removed passport promo are absent, and uniform payment phrasing is used
     await expect(page.locator('body')).not.toContainText('Скидка 20 руб.');
     await expect(page.locator('body')).not.toContainText('Сэкономьте 40 рублей');
     await expect(page.locator('body')).not.toContainText('Нужен только паспорт для оформления на месте');
+    await expect(page.locator('body')).not.toContainText('при получении');
+    await expect(page.locator('header')).toContainText('Оплата после доставки на адрес');
     await expect(page.locator('header')).not.toContainText('Редактор цен');
     await expect(page.locator('footer')).not.toContainText('Управление товарами и ценами');
 

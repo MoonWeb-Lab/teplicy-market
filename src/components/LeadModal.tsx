@@ -159,7 +159,7 @@ export function LeadModal() {
                   </div>
                   {paymentMode === 'installment' && price && firstPay !== null && nextPay !== null && (
                     <p className="mt-1 text-xs text-[#0E7490] tabular-nums">
-                      Рассрочка 0%: {firstPay} р. при получении, затем {nextPay} р. и {nextPay} р.
+                      Рассрочка 0%: {firstPay} р. после доставки на адрес, затем {nextPay} р. и {nextPay} р.
                     </p>
                   )}
                 </div>
@@ -176,7 +176,7 @@ export function LeadModal() {
                             : 'text-[#475569] hover:text-[#0F172A]'
                         }`}
                       >
-                        После доставки
+                        После доставки на адрес
                       </button>
                       <button
                         type="button"

@@ -4,8 +4,8 @@ import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../typ
 import { verifyAdminPin } from '../utils/adminAuth';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'teplicy_market_catalog_v2';
-const LEGACY_STORAGE_KEY = 'teplicy_market_catalog_v1';
+const STORAGE_KEY = 'teplicy_market_catalog_v3';
+const LEGACY_STORAGE_KEYS = ['teplicy_market_catalog_v1', 'teplicy_market_catalog_v2'];
 const CART_KEY = 'teplicy_market_cart_v1';
 
 export interface DetailsSelection {
@@ -125,7 +125,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      for (const oldKey of LEGACY_STORAGE_KEYS) {
+        localStorage.removeItem(oldKey);
+      }
       const localDraft = localStorage.getItem(STORAGE_KEY);
       if (localDraft) {
         const parsed = JSON.parse(localDraft) as Partial<CatalogData>;

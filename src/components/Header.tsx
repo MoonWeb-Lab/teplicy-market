@@ -107,7 +107,7 @@ export function Header() {
           </div>
 
           <div className="hidden items-center gap-4 sm:flex">
-            <span className="text-[#94A3B8]">Оплата при получении или рассрочка 0%</span>
+            <span className="text-[#94A3B8]">Оплата после доставки на адрес или рассрочка 0%</span>
             <a
               href={viberHref}
               className="inline-flex items-center gap-1 rounded-md bg-[#7360F2] px-2 py-0.5 text-[11px] font-bold text-white transition-colors hover:bg-[#5E4BD8]"

@@ -226,10 +226,10 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
               <div className="rounded-2xl border border-[#1E293B] bg-[#0F172A] p-4 text-white">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#22D3EE]">
                   <Truck className="h-4 w-4" aria-hidden="true" />
-                  <span>Привоз по 4 областям</span>
+                  <span>Доставка по 4 областям</span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
-                  Без предоплаты: расчет после доставки на адрес и осмотра комплектации.
+                  Без предоплаты: оплата после доставки на адрес и осмотра комплектации.
                 </p>
                 <div className="mt-3 flex items-center gap-2 text-xs font-bold text-[#F59E0B]">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />

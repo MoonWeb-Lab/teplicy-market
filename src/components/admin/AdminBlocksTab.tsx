@@ -47,7 +47,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
-        <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+        <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Главный экран (Hero)
         </h2>
 
@@ -58,8 +58,8 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
               alt="Главное фото"
               className="aspect-[4/3] w-full rounded-xl border border-[#DCE4D5] bg-[#EEF2EA] object-cover"
             />
-            <label className="mt-2 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F6F7F4] px-3 py-2 text-xs font-semibold text-[#0F241D] hover:bg-[#DCFCE7]">
-              <ImagePlus className="h-4 w-4 text-[#15803D]" />
+            <label className="mt-2 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] px-3 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#CCFBF1]">
+              <ImagePlus className="h-4 w-4 text-[#0D9488]" />
               <span>Загрузить главное фото</span>
               <input
                 type="file"
@@ -152,7 +152,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
       </div>
 
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
-        <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+        <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Преимущества (4 карточки на главной)
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -188,7 +188,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
       </div>
 
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
-        <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+        <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Блок и калькулятор рассрочки
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -226,7 +226,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
             ['step3Title', 'step3Text', 'Шаг 3'],
           ] as const).map(([tKey, dKey, label]) => (
             <div key={tKey} className="space-y-2 rounded-xl border border-[#E3E8DE] bg-[#FAFBF8] p-3">
-              <span className="text-[11px] font-bold uppercase text-[#15803D]">{label}</span>
+              <span className="text-[11px] font-bold uppercase text-[#0D9488]">{label}</span>
               <input
                 type="text"
                 value={installment[tKey]}
@@ -253,7 +253,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
       </div>
 
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
-        <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+        <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Условия доставки и оплаты
         </h2>
         <div className="mt-3 space-y-3">
@@ -335,7 +335,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
       </div>
 
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
-        <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+        <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Шапка и подвал сайта
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -379,7 +379,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                 next.header = { ...header, navLinks: links };
                 setDraft(next);
               }}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#DCFCE7] px-2.5 py-1 text-xs font-semibold text-[#15803D]"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#CCFBF1] px-2.5 py-1 text-xs font-semibold text-[#0D9488]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Пункт меню</span>
@@ -423,7 +423,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   }}
                   className="cursor-pointer rounded-lg border border-[#D4DDD0] px-2.5 py-1.5 text-xs"
                 >
-                  {item.visible !== false ? <Eye className="h-4 w-4 text-[#15803D]" /> : <EyeOff className="h-4 w-4 text-amber-600" />}
+                  {item.visible !== false ? <Eye className="h-4 w-4 text-[#0D9488]" /> : <EyeOff className="h-4 w-4 text-amber-600" />}
                 </button>
                 <button
                   type="button"

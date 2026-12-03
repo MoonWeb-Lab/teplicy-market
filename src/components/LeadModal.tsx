@@ -107,7 +107,7 @@ export function LeadModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeOrderModal}
-            className="fixed inset-0 touch-none bg-[#0F241D]/60"
+            className="fixed inset-0 touch-none bg-[#0F172A]/60"
           />
 
           <motion.div
@@ -121,44 +121,44 @@ export function LeadModal() {
               type="button"
               onClick={closeOrderModal}
               aria-label="Закрыть окно"
-              className="absolute right-4 top-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#6C7B70] transition-colors hover:bg-[#F3F6EF] hover:text-[#0F241D]"
+              className="absolute right-4 top-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#6C7B70] transition-colors hover:bg-[#F3F6EF] hover:text-[#0F172A]"
             >
               <X className="h-5 w-5" />
             </button>
 
             {sentSuccess ? (
               <div className="py-6 text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DCFCE7] text-[#15803D]">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#CCFBF1] text-[#0D9488]">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
-                <h3 id="lead-modal-title" className="font-display text-lg font-bold text-[#0F241D] sm:text-xl">
+                <h3 id="lead-modal-title" className="font-display text-lg font-bold text-[#0F172A] sm:text-xl">
                   Заявка принята! Мы скоро свяжемся с вами
                 </h3>
                 <button
                   type="button"
                   onClick={closeOrderModal}
-                  className="mt-5 w-full cursor-pointer rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                  className="mt-5 w-full cursor-pointer rounded-xl bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E]"
                 >
                   Закрыть
                 </button>
               </div>
             ) : (
               <div>
-                <h3 id="lead-modal-title" className="font-display pr-8 text-xl font-bold text-[#0F241D]">
+                <h3 id="lead-modal-title" className="font-display pr-8 text-xl font-bold text-[#0F172A]">
                   {orderModalDraft.productTitle}
                 </h3>
                 <div className="mt-2 rounded-xl bg-[#F3F6EF] px-3.5 py-2.5 text-sm text-[#435247]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-[#0F241D]">
+                    <span className="font-medium text-[#0F172A]">
                       {orderModalDraft.variantLabel}
                       {orderModalDraft.color ? ` · ${orderModalDraft.color}` : ''}
                     </span>
-                    <span className="font-display font-bold text-[#15803D] tabular-nums">
+                    <span className="font-display font-bold text-[#0D9488] tabular-nums">
                       {price ? `${price} руб.` : 'Цена по запросу'}
                     </span>
                   </div>
                   {paymentMode === 'installment' && price && firstPay !== null && nextPay !== null && (
-                    <p className="mt-1 text-xs text-[#15803D] tabular-nums">
+                    <p className="mt-1 text-xs text-[#0D9488] tabular-nums">
                       Рассрочка 0%: {firstPay} р. при получении, затем {nextPay} р. и {nextPay} р.
                     </p>
                   )}
@@ -172,8 +172,8 @@ export function LeadModal() {
                         onClick={() => setPaymentMode('full')}
                         className={`cursor-pointer rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition-colors sm:text-xs ${
                           paymentMode === 'full'
-                            ? 'bg-white text-[#0F241D] shadow-xs'
-                            : 'text-[#435247] hover:text-[#0F241D]'
+                            ? 'bg-white text-[#0F172A] shadow-xs'
+                            : 'text-[#435247] hover:text-[#0F172A]'
                         }`}
                       >
                         После доставки
@@ -183,8 +183,8 @@ export function LeadModal() {
                         onClick={() => setPaymentMode('installment')}
                         className={`cursor-pointer rounded-lg py-1.5 text-xs font-semibold transition-colors ${
                           paymentMode === 'installment'
-                            ? 'bg-[#15803D] text-white shadow-xs'
-                            : 'text-[#435247] hover:text-[#0F241D]'
+                            ? 'bg-[#0D9488] text-white shadow-xs'
+                            : 'text-[#435247] hover:text-[#0F172A]'
                         }`}
                       >
                         Рассрочка 0% (3 мес.)
@@ -202,7 +202,7 @@ export function LeadModal() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Например, Николай"
-                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#0F241D] placeholder:text-[#8E9B92] focus:border-[#15803D]"
+                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#8E9B92] focus:border-[#0D9488]"
                     />
                   </div>
 
@@ -222,8 +222,8 @@ export function LeadModal() {
                       }}
                       placeholder="+375 (29) 160-68-46"
                       aria-invalid={Boolean(phoneError)}
-                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#0F241D] tabular-nums placeholder:text-[#8E9B92] ${
-                        phoneError ? 'border-red-500 bg-red-50/40' : 'border-[#D4DDD0] bg-white focus:border-[#15803D]'
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-sm text-[#0F172A] tabular-nums placeholder:text-[#8E9B92] ${
+                        phoneError ? 'border-red-500 bg-red-50/40' : 'border-[#D4DDD0] bg-white focus:border-[#0D9488]'
                       }`}
                     />
                     {phoneError && <p className="mt-1 text-xs text-red-600">{phoneError}</p>}
@@ -239,7 +239,7 @@ export function LeadModal() {
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="Например, доставка в Бобруйск + монтаж"
-                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#0F241D] placeholder:text-[#8E9B92] focus:border-[#15803D]"
+                      className="w-full rounded-xl border border-[#D4DDD0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#8E9B92] focus:border-[#0D9488]"
                     />
                   </div>
 
@@ -248,14 +248,14 @@ export function LeadModal() {
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-[#D4DDD0] accent-[#15803D]"
+                      className="mt-0.5 h-4 w-4 rounded border-[#D4DDD0] accent-[#0D9488]"
                     />
                     <span>
                       Согласен с{' '}
                       <button
                         type="button"
                         onClick={openPrivacy}
-                        className="cursor-pointer font-semibold text-[#15803D] underline"
+                        className="cursor-pointer font-semibold text-[#0D9488] underline"
                       >
                         Политикой конфиденциальности
                       </button>
@@ -277,7 +277,7 @@ export function LeadModal() {
                   <button
                     type="submit"
                     disabled={submitting || !consent}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D97706] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B45309] disabled:opacity-60"
                   >
                     <PhoneCall className="h-4 w-4" aria-hidden="true" />
                     <span>{submitting ? 'Отправка...' : 'Оставить заявку'}</span>

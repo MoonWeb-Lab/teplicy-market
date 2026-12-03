@@ -22,11 +22,11 @@ export function InstallmentPage() {
       <section className="bg-white py-6 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#6C7B70]">
-            <Link to="/" className="hover:text-[#15803D]">Главная</Link>
+            <Link to="/" className="hover:text-[#0D9488]">Главная</Link>
             <span>/</span>
-            <span className="font-medium text-[#0F241D]">Рассрочка 0%</span>
+            <span className="font-medium text-[#0F172A]">Рассрочка 0%</span>
           </div>
-          <h1 className="font-display mt-3 text-2xl font-extrabold text-[#0F241D] sm:mt-4 sm:text-4xl">
+          <h1 className="font-display mt-3 text-2xl font-extrabold text-[#0F172A] sm:mt-4 sm:text-4xl">
             Условия рассрочки на теплицы, каркасы и беседки
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#435247] sm:mt-2.5 sm:text-base">

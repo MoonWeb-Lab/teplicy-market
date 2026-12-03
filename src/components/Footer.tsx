@@ -37,7 +37,7 @@ export function Footer() {
   };
 
   return (
-    <footer id="contacts" className="scroll-mt-24 border-t border-[#1C3B30] bg-[#0B1A15] text-[#DFECE6]">
+    <footer id="contacts" className="scroll-mt-24 border-t border-[#1C3B30] bg-[#090D16] text-[#DFECE6]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid gap-7 sm:gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
@@ -64,7 +64,7 @@ export function Footer() {
                   isInstallment: false,
                 })
               }
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#D97706] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B45309]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               Заказать звонок
@@ -129,7 +129,7 @@ export function Footer() {
                 Instagram
               </a>
               <a
-                href={company?.tiktokUrl ?? 'https://www.tiktok.com/@borikovnikolai'}
+                href={company?.tiktokUrl ?? 'https://www.tiktok.com/@tepliza123?_r=1'}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-lg border border-[#244337] px-3 py-1.5 text-xs font-medium text-[#CFE0D8] transition-colors hover:border-[#22C55E] hover:text-white"

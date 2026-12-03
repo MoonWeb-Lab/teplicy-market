@@ -4,18 +4,18 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-display: "Golos Text", "Inter", system-ui, sans-serif;
 
-  --color-brand-primary: #15803D;
-  --color-brand-primary-hover: #166534;
+  --color-brand-primary: #0D9488;
+  --color-brand-primary-hover: #0F766E;
   --color-brand-accent: #22C55E;
-  --color-brand-tint: #DCFCE7;
-  --color-brand-cta: #C2410C;
-  --color-brand-cta-hover: #9A3412;
-  --color-surface-canvas: #F6F7F4;
-  --color-surface-muted: #ECEEE7;
+  --color-brand-tint: #CCFBF1;
+  --color-brand-cta: #D97706;
+  --color-brand-cta-hover: #B45309;
+  --color-surface-canvas: #F1F5F9;
+  --color-surface-muted: #E2E8F0;
   --color-surface-card: #FFFFFF;
-  --color-ink-primary: #0F241D;
-  --color-ink-secondary: #374A43;
-  --color-ink-muted: #64746C;
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
 }
 
 @layer base {

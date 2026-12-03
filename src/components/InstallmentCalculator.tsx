@@ -67,10 +67,10 @@ export function InstallmentCalculator() {
   return (
     <section id="rassrochka" className="scroll-mt-24 py-8 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="overflow-hidden rounded-3xl border border-[#1E3B30] bg-[#0F241D] p-5 text-white shadow-lg sm:p-8 lg:p-10">
+        <div className="overflow-hidden rounded-3xl border border-[#334155] bg-[#0F172A] p-5 text-white shadow-lg sm:p-8 lg:p-10">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D] px-3 py-1 text-xs font-semibold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D9488] px-3 py-1 text-xs font-semibold text-white">
                 <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {instCfg.badgeText}
               </span>
@@ -83,7 +83,7 @@ export function InstallmentCalculator() {
             </div>
 
             {activeProduct && (
-              <div className="rounded-2xl border border-[#25473A] bg-[#163228] p-4 lg:col-span-6">
+              <div className="rounded-2xl border border-[#334155] bg-[#1E293B] p-4 lg:col-span-6">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label
@@ -101,7 +101,7 @@ export function InstallmentCalculator() {
                         setSelectedProdId(e.target.value);
                         setSelectedVarId(next?.variants[0]?.id ?? '');
                       }}
-                      className="w-full rounded-xl border border-[#2C5446] bg-[#0F241D] px-3 py-2.5 text-sm font-medium text-white focus:border-[#4ADE80] focus:outline-none"
+                      className="w-full rounded-xl border border-[#2C5446] bg-[#0F172A] px-3 py-2.5 text-sm font-medium text-white focus:border-[#4ADE80] focus:outline-none"
                     >
                       {eligibleProducts.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -122,7 +122,7 @@ export function InstallmentCalculator() {
                       id="installment-variant"
                       value={activeVariant?.id ?? ''}
                       onChange={(e) => setSelectedVarId(e.target.value)}
-                      className="w-full rounded-xl border border-[#2C5446] bg-[#0F241D] px-3 py-2.5 text-sm font-medium text-white tabular-nums focus:border-[#4ADE80] focus:outline-none"
+                      className="w-full rounded-xl border border-[#2C5446] bg-[#0F172A] px-3 py-2.5 text-sm font-medium text-white tabular-nums focus:border-[#4ADE80] focus:outline-none"
                     >
                       {activeProduct.variants.map((v) => (
                         <option key={v.id} value={v.id}>
@@ -133,7 +133,7 @@ export function InstallmentCalculator() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[#25473A] pt-3">
+                <div className="mt-3 flex items-center justify-between border-t border-[#334155] pt-3">
                   <span className="text-xs text-[#A5BDB3]">Итого к оплате (переплата 0 руб.):</span>
                   <span className="font-display text-xl font-extrabold text-[#4ADE80] tabular-nums">
                     {total} руб.
@@ -147,21 +147,21 @@ export function InstallmentCalculator() {
             {steps.map((step) => (
               <div
                 key={step.num}
-                className="relative overflow-hidden rounded-2xl bg-white p-4 text-[#0F241D] shadow-xs sm:p-6"
+                className="relative overflow-hidden rounded-2xl bg-white p-4 text-[#0F172A] shadow-xs sm:p-6"
               >
                 <span
                   aria-hidden="true"
-                  className="font-display pointer-events-none absolute right-5 top-3 text-5xl font-extrabold text-[#15803D]/12 tabular-nums sm:text-6xl"
+                  className="font-display pointer-events-none absolute right-5 top-3 text-5xl font-extrabold text-[#0D9488]/12 tabular-nums sm:text-6xl"
                 >
                   {step.num}
                 </span>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#15803D]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">
                   {step.title}
                 </p>
-                <p className="font-display mt-1.5 text-2xl font-extrabold text-[#0F241D] tabular-nums sm:mt-2 sm:text-3xl">
+                <p className="font-display mt-1.5 text-2xl font-extrabold text-[#0F172A] tabular-nums sm:mt-2 sm:text-3xl">
                   {step.amount} руб.
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#374A43] sm:mt-3">{step.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569] sm:mt-3">{step.text}</p>
               </div>
             ))}
           </div>

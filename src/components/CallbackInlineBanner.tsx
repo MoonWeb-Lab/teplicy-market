@@ -47,7 +47,7 @@ export function CallbackInlineBanner() {
   return (
     <section className="py-7 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-2xl bg-[#15803D] px-4 py-6 text-white shadow-sm sm:rounded-3xl sm:px-10 sm:py-10">
+        <div className="rounded-2xl bg-[#0D9488] px-4 py-6 text-white shadow-sm sm:rounded-3xl sm:px-10 sm:py-10">
           <div className="grid gap-5 sm:gap-6 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
@@ -83,7 +83,7 @@ export function CallbackInlineBanner() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ваше имя"
                     aria-label="Ваше имя"
-                    className="rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-[#0F241D] placeholder:text-[#6C7B70]"
+                    className="rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-[#0F172A] placeholder:text-[#6C7B70]"
                   />
                   <input
                     type="tel"
@@ -95,12 +95,12 @@ export function CallbackInlineBanner() {
                     }}
                     placeholder="+375 (29) 160-68-46"
                     aria-label="Номер телефона"
-                    className="rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-[#0F241D] tabular-nums placeholder:text-[#6C7B70]"
+                    className="rounded-xl border border-white/25 bg-white px-3.5 py-3 text-sm text-[#0F172A] tabular-nums placeholder:text-[#6C7B70]"
                   />
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-60"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D97706] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B45309] disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     <span>{loading ? 'Отправка...' : 'Подобрать'}</span>

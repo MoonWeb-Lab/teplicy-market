@@ -223,7 +223,7 @@ export function AdminCatalogTab({
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Найти товар или теплицу..."
-              className="w-full rounded-xl border border-[#D4DDD0] bg-[#F6F7F4] py-2.5 pl-9 pr-3 text-base focus:border-[#15803D] focus:bg-white sm:py-2 sm:text-sm"
+              className="w-full rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] py-2.5 pl-9 pr-3 text-base focus:border-[#0D9488] focus:bg-white sm:py-2 sm:text-sm"
             />
           </div>
 
@@ -233,8 +233,8 @@ export function AdminCatalogTab({
               onClick={() => setShowCategoriesPanel((prev) => !prev)}
               className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold ${
                 showCategoriesPanel
-                  ? 'border-[#15803D] bg-[#DCFCE7] text-[#15803D]'
-                  : 'border-[#D4DDD0] bg-white text-[#0F241D] hover:bg-[#F3F6EF]'
+                  ? 'border-[#0D9488] bg-[#CCFBF1] text-[#0D9488]'
+                  : 'border-[#D4DDD0] bg-white text-[#0F172A] hover:bg-[#F3F6EF]'
               }`}
             >
               <FolderCog className="h-4 w-4" />
@@ -244,7 +244,7 @@ export function AdminCatalogTab({
             <button
               type="button"
               onClick={handleAddProduct}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-[#C2410C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#9A3412]"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-[#D97706] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#B45309]"
             >
               <Plus className="h-4 w-4" />
               <span>Добавить товар</span>
@@ -257,7 +257,7 @@ export function AdminCatalogTab({
             type="button"
             onClick={() => setSelectedCat('all')}
             className={`shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold ${
-              selectedCat === 'all' ? 'bg-[#15803D] text-white' : 'bg-[#F3F6EF] text-[#435247]'
+              selectedCat === 'all' ? 'bg-[#0D9488] text-white' : 'bg-[#F3F6EF] text-[#435247]'
             }`}
           >
             Все
@@ -268,7 +268,7 @@ export function AdminCatalogTab({
               type="button"
               onClick={() => setSelectedCat(cat.id)}
               className={`shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                selectedCat === cat.id ? 'bg-[#15803D] text-white' : 'bg-[#F3F6EF] text-[#435247]'
+                selectedCat === cat.id ? 'bg-[#0D9488] text-white' : 'bg-[#F3F6EF] text-[#435247]'
               }`}
             >
               {cat.navLabel}
@@ -278,7 +278,7 @@ export function AdminCatalogTab({
             type="button"
             onClick={() => setSelectedCat('accessories')}
             className={`shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold ${
-              selectedCat === 'accessories' ? 'bg-[#15803D] text-white' : 'bg-[#F3F6EF] text-[#435247]'
+              selectedCat === 'accessories' ? 'bg-[#0D9488] text-white' : 'bg-[#F3F6EF] text-[#435247]'
             }`}
           >
             Комплектующие
@@ -290,7 +290,7 @@ export function AdminCatalogTab({
         <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-base font-bold text-[#0F241D]">
+              <h2 className="font-display text-base font-bold text-[#0F172A]">
                 Управление категориями каталога
               </h2>
               <p className="text-xs text-[#6C7B70]">
@@ -300,7 +300,7 @@ export function AdminCatalogTab({
             <button
               type="button"
               onClick={handleAddCategory}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-[#15803D] px-3 py-2 text-xs font-semibold text-white hover:bg-[#166534]"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-[#0D9488] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Добавить категорию</span>
@@ -365,7 +365,7 @@ export function AdminCatalogTab({
                       }}
                       className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
                         cat.visible !== false
-                          ? 'border-[#15803D] bg-[#DCFCE7] text-[#15803D]'
+                          ? 'border-[#0D9488] bg-[#CCFBF1] text-[#0D9488]'
                           : 'border-amber-400 bg-amber-100 text-amber-800'
                       }`}
                     >
@@ -455,10 +455,10 @@ export function AdminCatalogTab({
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-display text-sm font-bold text-[#0F241D]">
+                      <p className="truncate font-display text-sm font-bold text-[#0F172A]">
                         {product.title}
                       </p>
-                      <p className="text-xs font-semibold text-[#15803D] tabular-nums">
+                      <p className="text-xs font-semibold text-[#0D9488] tabular-nums">
                         {catTitle} · от {product.variants[0]?.price ?? 0} р.{!isVisible ? ' · Скрыт' : ''}
                       </p>
                     </div>
@@ -493,8 +493,8 @@ export function AdminCatalogTab({
                         </div>
                       )}
                       <div className="mt-2 flex gap-1.5">
-                        <label className="flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F6F7F4] px-2.5 py-2 text-xs font-semibold text-[#0F241D] hover:bg-[#DCFCE7] sm:min-h-0 sm:py-1.5">
-                          <ImagePlus className="h-4 w-4 text-[#15803D]" />
+                        <label className="flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] px-2.5 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#CCFBF1] sm:min-h-0 sm:py-1.5">
+                          <ImagePlus className="h-4 w-4 text-[#0D9488]" />
                           <span>Загрузить фото</span>
                           <input
                             type="file"
@@ -533,7 +533,7 @@ export function AdminCatalogTab({
                               next.products[pIndex].title = e.target.value;
                               setDraft(next);
                             }}
-                            className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base font-semibold text-[#0F241D] sm:text-sm"
+                            className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base font-semibold text-[#0F172A] sm:text-sm"
                           />
                         </div>
                         <div>
@@ -631,7 +631,7 @@ export function AdminCatalogTab({
                           <button
                             type="button"
                             onClick={() => handleAddSpecRow(pIndex)}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#F3F6EF] px-2.5 py-1 text-xs font-semibold text-[#15803D] hover:bg-[#DCFCE7]"
+                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#F3F6EF] px-2.5 py-1 text-xs font-semibold text-[#0D9488] hover:bg-[#CCFBF1]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             <span>Строка</span>
@@ -660,7 +660,7 @@ export function AdminCatalogTab({
                                   setDraft(next);
                                 }}
                                 placeholder="Значение"
-                                className="flex-1 rounded-lg border border-[#D4DDD0] px-2.5 py-1.5 text-base font-medium text-[#0F241D] sm:text-xs"
+                                className="flex-1 rounded-lg border border-[#D4DDD0] px-2.5 py-1.5 text-base font-medium text-[#0F172A] sm:text-xs"
                               />
                               <button
                                 type="button"
@@ -686,7 +686,7 @@ export function AdminCatalogTab({
                         }}
                         className={`inline-flex cursor-pointer items-center gap-1 rounded-xl border px-3 py-2 text-xs font-semibold ${
                           isVisible
-                            ? 'border-[#15803D] bg-[#DCFCE7] text-[#15803D]'
+                            ? 'border-[#0D9488] bg-[#CCFBF1] text-[#0D9488]'
                             : 'border-amber-400 bg-amber-100 text-amber-800'
                         }`}
                       >
@@ -714,7 +714,7 @@ export function AdminCatalogTab({
                     <button
                       type="button"
                       onClick={() => handleAddVariant(pIndex)}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#DCFCE7] px-2.5 py-1.5 text-xs font-semibold text-[#15803D] hover:bg-[#15803D] hover:text-white"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#CCFBF1] px-2.5 py-1.5 text-xs font-semibold text-[#0D9488] hover:bg-[#0D9488] hover:text-white"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Добавить вариант</span>
@@ -725,7 +725,7 @@ export function AdminCatalogTab({
                     {product.variants.map((variant, vIndex) => (
                       <div
                         key={variant.id}
-                        className="rounded-xl border border-[#E3E8DE] bg-[#F6F7F4] p-3"
+                        className="rounded-xl border border-[#E3E8DE] bg-[#F1F5F9] p-3"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <input
@@ -737,7 +737,7 @@ export function AdminCatalogTab({
                               setDraft(next);
                             }}
                             aria-label="Название варианта"
-                            className="w-full rounded-md border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base font-bold text-[#0F241D] sm:text-xs"
+                            className="w-full rounded-md border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base font-bold text-[#0F172A] sm:text-xs"
                           />
                           {product.variants.length > 1 && (
                             <button
@@ -762,7 +762,7 @@ export function AdminCatalogTab({
                                 next.products[pIndex].variants[vIndex].price = Number(e.target.value) || 0;
                                 setDraft(next);
                               }}
-                              className="mt-0.5 w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-2 text-base font-bold text-[#15803D] tabular-nums sm:py-1.5 sm:text-sm"
+                              className="mt-0.5 w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-2 text-base font-bold text-[#0D9488] tabular-nums sm:py-1.5 sm:text-sm"
                             />
                           </div>
                           <div>
@@ -797,13 +797,13 @@ export function AdminCatalogTab({
       {showAccessories && (
         <>
           <div className="mt-6 flex items-center justify-between gap-3">
-            <h2 className="font-display text-lg font-extrabold text-[#0F241D] sm:text-xl">
+            <h2 className="font-display text-lg font-extrabold text-[#0F172A] sm:text-xl">
               Комплектующие ({filteredAccessories.length})
             </h2>
             <button
               type="button"
               onClick={handleAddAccessory}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#15803D] px-3 py-2 text-xs font-semibold text-white hover:bg-[#166534]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0D9488] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
             >
               <Plus className="h-4 w-4" />
               <span>Добавить комплектующее</span>
@@ -830,8 +830,8 @@ export function AdminCatalogTab({
                       className="h-14 w-20 shrink-0 rounded-lg border border-[#E3E8DE] bg-[#F3F6EF] object-cover"
                     />
                     <div className="flex flex-wrap gap-1.5">
-                      <label className="flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#D4DDD0] bg-[#F6F7F4] px-2.5 py-1 text-xs font-semibold text-[#0F241D] hover:bg-[#DCFCE7]">
-                        <ImagePlus className="h-3.5 w-3.5 text-[#15803D]" />
+                      <label className="flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#D4DDD0] bg-[#F1F5F9] px-2.5 py-1 text-xs font-semibold text-[#0F172A] hover:bg-[#CCFBF1]">
+                        <ImagePlus className="h-3.5 w-3.5 text-[#0D9488]" />
                         <span>Фото</span>
                         <input
                           type="file"
@@ -850,7 +850,7 @@ export function AdminCatalogTab({
                         className="flex min-h-9 cursor-pointer items-center rounded-lg border border-[#D4DDD0] bg-white px-2 text-xs text-[#435247]"
                         title={isVisible ? 'Скрыть' : 'Показать'}
                       >
-                        {isVisible ? <Eye className="h-4 w-4 text-[#15803D]" /> : <EyeOff className="h-4 w-4 text-amber-600" />}
+                        {isVisible ? <Eye className="h-4 w-4 text-[#0D9488]" /> : <EyeOff className="h-4 w-4 text-amber-600" />}
                       </button>
                       <button
                         type="button"
@@ -876,7 +876,7 @@ export function AdminCatalogTab({
                       next.accessories[aIndex].title = e.target.value;
                       setDraft(next);
                     }}
-                    className="w-full rounded-lg border border-[#D4DDD0] px-2.5 py-2 text-base font-bold text-[#0F241D] sm:py-1.5 sm:text-sm"
+                    className="w-full rounded-lg border border-[#D4DDD0] px-2.5 py-2 text-base font-bold text-[#0F172A] sm:py-1.5 sm:text-sm"
                   />
 
                   <input

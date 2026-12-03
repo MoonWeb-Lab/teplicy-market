@@ -122,7 +122,7 @@ export function OrderDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={resetAndClose}
-            className="fixed inset-0 touch-none bg-[#0F241D]/60"
+            className="fixed inset-0 touch-none bg-[#0F172A]/60"
           />
 
           <motion.div
@@ -134,8 +134,8 @@ export function OrderDrawer() {
           >
             <div className="flex items-center justify-between border-b border-[#E3E8DE] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <ShoppingCart className="h-5 w-5 text-[#15803D]" aria-hidden="true" />
-                <h2 id="order-drawer-title" className="font-display text-lg font-bold text-[#0F241D]">
+                <ShoppingCart className="h-5 w-5 text-[#0D9488]" aria-hidden="true" />
+                <h2 id="order-drawer-title" className="font-display text-lg font-bold text-[#0F172A]">
                   Ваш заказ {cart.length > 0 ? `(${cart.length})` : ''}
                 </h2>
               </div>
@@ -143,7 +143,7 @@ export function OrderDrawer() {
                 type="button"
                 onClick={resetAndClose}
                 aria-label="Закрыть список заказа"
-                className="cursor-pointer rounded-xl p-2 text-[#6C7B70] transition-colors hover:bg-[#F3F6EF] hover:text-[#0F241D]"
+                className="cursor-pointer rounded-xl p-2 text-[#6C7B70] transition-colors hover:bg-[#F3F6EF] hover:text-[#0F172A]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -152,24 +152,24 @@ export function OrderDrawer() {
             <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
               {sentSuccess ? (
                 <div className="py-8 text-center">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#DCFCE7] text-[#15803D]">
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#CCFBF1] text-[#0D9488]">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#0F241D] sm:text-xl">
+                  <h3 className="font-display text-lg font-bold text-[#0F172A] sm:text-xl">
                     Заявка принята! Мы скоро свяжемся с вами
                   </h3>
 
                   <button
                     type="button"
                     onClick={resetAndClose}
-                    className="mt-6 w-full cursor-pointer rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                    className="mt-6 w-full cursor-pointer rounded-xl bg-[#0D9488] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E]"
                   >
                     Закрыть
                   </button>
                 </div>
               ) : cart.length === 0 ? (
                 <div className="py-12 text-center">
-                  <p className="font-display text-base font-bold text-[#0F241D]">
+                  <p className="font-display text-base font-bold text-[#0F172A]">
                     В заказе пока пусто
                   </p>
                   <p className="mt-1.5 text-sm text-[#6C7B70]">
@@ -196,7 +196,7 @@ export function OrderDrawer() {
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="font-display text-sm font-bold leading-snug text-[#0F241D]">
+                          <p className="font-display text-sm font-bold leading-snug text-[#0F172A]">
                             {item.productTitle}
                           </p>
                           <p className="mt-0.5 text-xs text-[#6C7B70]">
@@ -209,7 +209,7 @@ export function OrderDrawer() {
                                 type="button"
                                 onClick={() => updateCartQty(item.key, -1)}
                                 aria-label="Уменьшить количество"
-                                className="cursor-pointer p-1.5 text-[#435247] hover:text-[#0F241D]"
+                                className="cursor-pointer p-1.5 text-[#435247] hover:text-[#0F172A]"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
@@ -220,13 +220,13 @@ export function OrderDrawer() {
                                 type="button"
                                 onClick={() => updateCartQty(item.key, 1)}
                                 aria-label="Увеличить количество"
-                                className="cursor-pointer p-1.5 text-[#435247] hover:text-[#0F241D]"
+                                className="cursor-pointer p-1.5 text-[#435247] hover:text-[#0F172A]"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                               </button>
                             </div>
 
-                            <span className="font-display text-sm font-extrabold text-[#15803D] tabular-nums">
+                            <span className="font-display text-sm font-extrabold text-[#0D9488] tabular-nums">
                               {item.price ? `${item.price * item.quantity} руб.` : 'по запросу'}
                             </span>
 
@@ -247,7 +247,7 @@ export function OrderDrawer() {
                   <div className="rounded-2xl bg-[#F3F6EF] p-4">
                     <div className="flex items-baseline justify-between">
                       <span className="text-sm font-medium text-[#435247]">Итого по заказу:</span>
-                      <span className="font-display text-xl font-extrabold text-[#0F241D] tabular-nums">
+                      <span className="font-display text-xl font-extrabold text-[#0F172A] tabular-nums">
                         {hasPricedItems ? `${cartTotal} руб.` : 'по запросу'}
                       </span>
                     </div>
@@ -257,7 +257,7 @@ export function OrderDrawer() {
                       </p>
                     )}
                     {hasPricedItems && paymentMode === 'installment' && (
-                      <p className="mt-1.5 text-xs font-medium text-[#15803D] tabular-nums">
+                      <p className="mt-1.5 text-xs font-medium text-[#0D9488] tabular-nums">
                         Рассрочка 0%: {firstPay} р. при получении, затем {nextPay} р. и {nextPay} р.
                       </p>
                     )}
@@ -270,7 +270,7 @@ export function OrderDrawer() {
                           type="button"
                           onClick={() => setPaymentMode('full')}
                           className={`cursor-pointer rounded-lg px-1.5 py-2 text-[11px] font-semibold transition-colors sm:text-xs ${
-                            paymentMode === 'full' ? 'bg-white text-[#0F241D] shadow-2xs' : 'text-[#435247]'
+                            paymentMode === 'full' ? 'bg-white text-[#0F172A] shadow-2xs' : 'text-[#435247]'
                           }`}
                         >
                           После доставки
@@ -280,7 +280,7 @@ export function OrderDrawer() {
                           onClick={() => setPaymentMode('installment')}
                           className={`cursor-pointer rounded-lg py-2 text-xs font-semibold transition-colors ${
                             paymentMode === 'installment'
-                              ? 'bg-[#15803D] text-white shadow-2xs'
+                              ? 'bg-[#0D9488] text-white shadow-2xs'
                               : 'text-[#435247]'
                           }`}
                         >
@@ -299,7 +299,7 @@ export function OrderDrawer() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Например, Николай"
-                        className="w-full rounded-xl border border-[#D4DDD0] px-3.5 py-2.5 text-sm focus:border-[#15803D]"
+                        className="w-full rounded-xl border border-[#D4DDD0] px-3.5 py-2.5 text-sm focus:border-[#0D9488]"
                       />
                     </div>
 
@@ -319,7 +319,7 @@ export function OrderDrawer() {
                         }}
                         placeholder="+375 (29) 160-68-46"
                         className={`w-full rounded-xl border px-3.5 py-2.5 text-sm tabular-nums ${
-                          phoneError ? 'border-red-500 bg-red-50/30' : 'border-[#D4DDD0] focus:border-[#15803D]'
+                          phoneError ? 'border-red-500 bg-red-50/30' : 'border-[#D4DDD0] focus:border-[#0D9488]'
                         }`}
                       />
                       {phoneError && <p className="mt-1 text-xs text-red-600">{phoneError}</p>}
@@ -335,7 +335,7 @@ export function OrderDrawer() {
                         value={comment}
                         onChange={(e) => setComment(e.target.value)}
                         placeholder="Например, Могилев, нужна сборка"
-                        className="w-full rounded-xl border border-[#D4DDD0] px-3.5 py-2.5 text-sm focus:border-[#15803D]"
+                        className="w-full rounded-xl border border-[#D4DDD0] px-3.5 py-2.5 text-sm focus:border-[#0D9488]"
                       />
                     </div>
 
@@ -344,14 +344,14 @@ export function OrderDrawer() {
                         type="checkbox"
                         checked={consent}
                         onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 rounded border-[#D4DDD0] accent-[#15803D]"
+                        className="mt-0.5 h-4 w-4 rounded border-[#D4DDD0] accent-[#0D9488]"
                       />
                       <span>
                         Согласен на обработку данных по{' '}
                         <button
                           type="button"
                           onClick={openPrivacy}
-                          className="cursor-pointer font-semibold text-[#15803D] underline"
+                          className="cursor-pointer font-semibold text-[#0D9488] underline"
                         >
                           Политике конфиденциальности
                         </button>
@@ -373,7 +373,7 @@ export function OrderDrawer() {
                     <button
                       type="submit"
                       disabled={submitting || !consent}
-                      className="w-full cursor-pointer rounded-xl bg-[#C2410C] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] disabled:opacity-50"
+                      className="w-full cursor-pointer rounded-xl bg-[#D97706] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B45309] disabled:opacity-50"
                     >
                       {submitting ? 'Отправка...' : 'Оформить заказ'}
                     </button>

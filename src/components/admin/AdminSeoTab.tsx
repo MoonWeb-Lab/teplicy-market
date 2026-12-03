@@ -36,8 +36,8 @@ export function AdminSeoTab({ draft, setDraft, setStatus, onUploadImage }: Admin
     <div className="space-y-5">
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Globe className="h-4 w-4 text-[#15803D]" />
-          <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+          <Globe className="h-4 w-4 text-[#0D9488]" />
+          <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Поисковая оптимизация (SEO и Open Graph)
           </h2>
         </div>
@@ -102,8 +102,8 @@ export function AdminSeoTab({ draft, setDraft, setStatus, onUploadImage }: Admin
                   onChange={(e) => updateSeo({ ogImage: e.target.value })}
                   className="flex-1 rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
                 />
-                <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D4DDD0] bg-[#F6F7F4] px-3 py-2 text-xs font-semibold hover:bg-[#DCFCE7]">
-                  <ImagePlus className="h-4 w-4 text-[#15803D]" />
+                <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] px-3 py-2 text-xs font-semibold hover:bg-[#CCFBF1]">
+                  <ImagePlus className="h-4 w-4 text-[#0D9488]" />
                   <span>Фото</span>
                   <input
                     type="file"
@@ -141,7 +141,7 @@ export function AdminSeoTab({ draft, setDraft, setStatus, onUploadImage }: Admin
             className="h-20 w-28 shrink-0 rounded-lg border border-[#DCE4D5] object-cover"
           />
           <div className="min-w-0">
-            <p className="text-xs text-[#15803D]">https://теплицы-маркет.бел/</p>
+            <p className="text-xs text-[#0D9488]">https://теплицы-маркет.бел/</p>
             <p className="font-display mt-0.5 text-base font-bold text-[#1a0dab]">{seo.homeTitle}</p>
             <p className="mt-1 line-clamp-2 text-xs text-[#435247]">{seo.homeDescription}</p>
           </div>

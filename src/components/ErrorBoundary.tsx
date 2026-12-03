@@ -22,8 +22,8 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F6F7F4] px-4 text-center">
-          <h1 className="font-display text-2xl font-bold text-[#0F241D]">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F1F5F9] px-4 text-center">
+          <h1 className="font-display text-2xl font-bold text-[#0F172A]">
             Не удалось отобразить страницу
           </h1>
           <p className="mt-2 text-sm text-[#435247]">
@@ -32,7 +32,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-5 cursor-pointer rounded-xl bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 cursor-pointer rounded-xl bg-[#0D9488] px-5 py-2.5 text-sm font-semibold text-white"
           >
             Обновить страницу
           </button>

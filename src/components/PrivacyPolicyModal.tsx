@@ -31,7 +31,7 @@ export function PrivacyPolicyModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closePrivacy}
-            className="fixed inset-0 touch-none bg-[#0F241D]/65"
+            className="fixed inset-0 touch-none bg-[#0F172A]/65"
           />
 
           <motion.div
@@ -41,9 +41,9 @@ export function PrivacyPolicyModal() {
             transition={SPRING_SNAPPY}
             className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-2xl sm:rounded-3xl"
           >
-            <div className="flex shrink-0 items-center justify-between bg-[#0B1A15] px-6 py-4 text-white">
+            <div className="flex shrink-0 items-center justify-between bg-[#090D16] px-6 py-4 text-white">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#15803D] text-[#A7E07B]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0D9488] text-[#A7E07B]">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -66,8 +66,8 @@ export function PrivacyPolicyModal() {
             </div>
 
             <div className="space-y-4 overflow-y-auto overscroll-contain p-4 text-sm leading-relaxed text-[#435247] sm:p-6">
-              <div className="rounded-2xl border border-[#DCE4D5] bg-[#F6F7F4] p-4 text-xs leading-relaxed text-[#0F241D]">
-                <div className="mb-1 flex items-center gap-1.5 font-display font-bold text-[#15803D]">
+              <div className="rounded-2xl border border-[#DCE4D5] bg-[#F1F5F9] p-4 text-xs leading-relaxed text-[#0F172A]">
+                <div className="mb-1 flex items-center gap-1.5 font-display font-bold text-[#0D9488]">
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>Реквизиты владельца сайта</span>
                 </div>
@@ -78,7 +78,7 @@ export function PrivacyPolicyModal() {
               </div>
 
               <div>
-                <h3 className="font-display text-base font-bold text-[#0F241D]">
+                <h3 className="font-display text-base font-bold text-[#0F172A]">
                   1. Какие данные мы собираем
                 </h3>
                 <p className="mt-1">
@@ -87,7 +87,7 @@ export function PrivacyPolicyModal() {
               </div>
 
               <div>
-                <h3 className="font-display text-base font-bold text-[#0F241D]">
+                <h3 className="font-display text-base font-bold text-[#0F172A]">
                   2. Использование файлов cookie и локального хранилища
                 </h3>
                 <p className="mt-1">
@@ -96,7 +96,7 @@ export function PrivacyPolicyModal() {
               </div>
 
               <div>
-                <h3 className="font-display text-base font-bold text-[#0F241D]">
+                <h3 className="font-display text-base font-bold text-[#0F172A]">
                   3. Срок хранения и ваши права
                 </h3>
                 <p className="mt-1">
@@ -105,11 +105,11 @@ export function PrivacyPolicyModal() {
               </div>
             </div>
 
-            <div className="flex shrink-0 justify-end border-t border-[#E3E8DE] bg-[#F6F7F4] px-6 py-4">
+            <div className="flex shrink-0 justify-end border-t border-[#E3E8DE] bg-[#F1F5F9] px-6 py-4">
               <button
                 type="button"
                 onClick={closePrivacy}
-                className="cursor-pointer rounded-xl bg-[#15803D] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                className="cursor-pointer rounded-xl bg-[#0D9488] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E]"
               >
                 Понятно, закрыть
               </button>

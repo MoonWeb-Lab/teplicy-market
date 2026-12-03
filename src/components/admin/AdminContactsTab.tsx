@@ -19,8 +19,8 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
     <div className="space-y-5">
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-[#15803D]" />
-          <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+          <Mail className="h-4 w-4 text-[#0D9488]" />
+          <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Прием заявок на почту (send.php)
           </h2>
         </div>
@@ -46,8 +46,8 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
 
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Phone className="h-4 w-4 text-[#15803D]" />
-          <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+          <Phone className="h-4 w-4 text-[#0D9488]" />
+          <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Телефоны и адрес самовывоза
           </h2>
         </div>
@@ -96,8 +96,8 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
 
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-[#15803D]" />
-          <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+          <MessageCircle className="h-4 w-4 text-[#0D9488]" />
+          <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Мессенджеры и соцсети
           </h2>
         </div>
@@ -143,8 +143,8 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
 
       <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-[#15803D]" />
-          <h2 className="font-display text-base font-bold text-[#0F241D] sm:text-lg">
+          <Building2 className="h-4 w-4 text-[#0D9488]" />
+          <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Юридические реквизиты
           </h2>
         </div>

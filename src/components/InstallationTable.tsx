@@ -47,11 +47,11 @@ export function InstallationTable() {
         <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-xs sm:rounded-3xl sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#15803D]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0D9488]">
                 <Wrench className="h-4 w-4" aria-hidden="true" />
                 Монтаж под ключ
               </span>
-              <h2 className="font-display mt-2 text-2xl font-extrabold text-[#0F241D] sm:text-3xl">
+              <h2 className="font-display mt-2 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
                 Стоимость сборки на вашем участке
               </h2>
               <p className="mt-1.5 text-sm text-[#435247]">
@@ -68,14 +68,14 @@ export function InstallationTable() {
                     type="button"
                     onClick={() => setActiveTabId(tab.id)}
                     className={`relative cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-                      active ? 'text-white' : 'text-[#435247] hover:text-[#0F241D]'
+                      active ? 'text-white' : 'text-[#435247] hover:text-[#0F172A]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="installTabIndicator"
                         transition={SPRING_SNAPPY}
-                        className="absolute inset-0 rounded-lg bg-[#15803D]"
+                        className="absolute inset-0 rounded-lg bg-[#0D9488]"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -96,8 +96,8 @@ export function InstallationTable() {
               <tbody className="divide-y divide-[#EEF2EA]">
                 {activeTab.rows.map((row) => (
                   <tr key={row.size} className="bg-white transition-colors hover:bg-[#FAFBF8]">
-                    <td className="px-5 py-3.5 font-medium text-[#0F241D]">{row.size}</td>
-                    <td className="px-5 py-3.5 text-right font-display font-bold text-[#15803D] tabular-nums">
+                    <td className="px-5 py-3.5 font-medium text-[#0F172A]">{row.size}</td>
+                    <td className="px-5 py-3.5 text-right font-display font-bold text-[#0D9488] tabular-nums">
                       {row.price}
                     </td>
                   </tr>
@@ -120,7 +120,7 @@ export function InstallationTable() {
                   isInstallment: false,
                 })
               }
-              className="cursor-pointer rounded-xl bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+              className="cursor-pointer rounded-xl bg-[#0D9488] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E]"
             >
               Заказать с установкой
             </button>

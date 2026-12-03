@@ -36,11 +36,11 @@ export function DeliverySection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-2 lg:items-start">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#15803D]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0D9488]">
               <Truck className="h-4 w-4" aria-hidden="true" />
               {deliveryCfg.badgeText}
             </span>
-            <h2 className="font-display mt-2 text-2xl font-extrabold text-[#0F241D] sm:text-4xl">
+            <h2 className="font-display mt-2 text-2xl font-extrabold text-[#0F172A] sm:text-4xl">
               {deliveryCfg.title}
             </h2>
             <p className="mt-2.5 text-sm text-[#435247] sm:mt-3 sm:text-base">
@@ -49,9 +49,9 @@ export function DeliverySection() {
 
             <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
               <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
-                <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#15803D]" aria-hidden="true" />
+                <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#0D9488]" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display text-base font-bold text-[#0F241D]">
+                  <h3 className="font-display text-base font-bold text-[#0F172A]">
                     {deliveryCfg.card1Title}
                   </h3>
                   <p className="mt-1 text-sm text-[#435247]">
@@ -61,9 +61,9 @@ export function DeliverySection() {
               </div>
 
               <div className="flex items-start gap-3.5 rounded-2xl border border-[#DCE4D5] bg-white p-4">
-                <CalendarClock className="mt-0.5 h-6 w-6 shrink-0 text-[#C2410C]" aria-hidden="true" />
+                <CalendarClock className="mt-0.5 h-6 w-6 shrink-0 text-[#D97706]" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display text-base font-bold text-[#0F241D]">
+                  <h3 className="font-display text-base font-bold text-[#0F172A]">
                     {deliveryCfg.card2Title}
                   </h3>
                   <p className="mt-1 text-sm text-[#435247]">
@@ -83,8 +83,8 @@ export function DeliverySection() {
                   className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs transition-shadow hover:shadow-xs"
                 >
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
-                    <h3 className="font-display text-sm font-bold text-[#0F241D]">{region.name}</h3>
+                    <MapPin className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                    <h3 className="font-display text-sm font-bold text-[#0F172A]">{region.name}</h3>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#435247]">
                     {region.main}
@@ -95,7 +95,7 @@ export function DeliverySection() {
                     onClick={() =>
                       setExpanded((prev) => ({ ...prev, [region.name]: !prev[region.name] }))
                     }
-                    className="mt-2 cursor-pointer text-xs font-semibold text-[#15803D] hover:underline"
+                    className="mt-2 cursor-pointer text-xs font-semibold text-[#0D9488] hover:underline"
                   >
                     {isOpen ? 'Скрыть список' : 'Показать все города'}
                   </button>

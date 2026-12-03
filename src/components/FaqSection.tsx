@@ -34,10 +34,10 @@ export function FaqSection() {
     <section id="faq" className="scroll-mt-24 py-8 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="text-center">
-          <h2 className="font-display text-2xl font-extrabold text-[#0F241D] sm:text-4xl">
+          <h2 className="font-display text-2xl font-extrabold text-[#0F172A] sm:text-4xl">
             Вопросы перед заказом
           </h2>
-          <p className="mt-2 text-sm text-[#374A43] sm:mt-2.5 sm:text-base">
+          <p className="mt-2 text-sm text-[#475569] sm:mt-2.5 sm:text-base">
             Основные нюансы по прочности дуг, рассрочке 0% и доставке в 4 области.
           </p>
         </div>
@@ -49,7 +49,7 @@ export function FaqSection() {
               <div
                 key={item.q}
                 className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
-                  isOpen ? 'border-[#15803D]' : 'border-[#E2E0D6]'
+                  isOpen ? 'border-[#0D9488]' : 'border-[#CBD5E1]'
                 }`}
               >
                 <button
@@ -58,12 +58,12 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                  <span className="font-display text-sm font-bold text-[#0F241D] sm:text-base">
+                  <span className="font-display text-sm font-bold text-[#0F172A] sm:text-base">
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#64746C] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#15803D]' : ''
+                    className={`h-5 w-5 shrink-0 text-[#64748B] transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#0D9488]' : ''
                     }`}
                     aria-hidden="true"
                   />
@@ -77,7 +77,7 @@ export function FaqSection() {
                       transition={SPRING_SNAPPY}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-[#ECEEE7] px-5 py-3.5 text-sm leading-relaxed text-[#374A43]">
+                      <div className="border-t border-[#E2E8F0] px-5 py-3.5 text-sm leading-relaxed text-[#475569]">
                         {item.a}
                       </div>
                     </motion.div>

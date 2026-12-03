@@ -115,12 +115,12 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
 
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {product.badge && (
-            <span className="rounded-lg bg-[#15803D] px-2.5 py-1 text-xs font-semibold text-white shadow-xs">
+            <span className="rounded-lg bg-[#0D9488] px-2.5 py-1 text-xs font-semibold text-white shadow-xs">
               {product.badge}
             </span>
           )}
           {discount > 0 && (
-            <span className="rounded-lg bg-[#C2410C] px-2.5 py-1 text-xs font-semibold text-white shadow-xs tabular-nums">
+            <span className="rounded-lg bg-[#D97706] px-2.5 py-1 text-xs font-semibold text-white shadow-xs tabular-nums">
               Выгода {discount} р.
             </span>
           )}
@@ -128,7 +128,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <h3 className="font-display text-lg font-bold leading-snug text-[#0F241D]">
+        <h3 className="font-display text-lg font-bold leading-snug text-[#0F172A]">
           {product.title}
         </h3>
 
@@ -137,7 +137,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
         <button
           type="button"
           onClick={() => openDetailsModal(product, currentVariant?.id, selectedColor || undefined)}
-          className="mt-2 inline-flex w-fit cursor-pointer items-center gap-1 text-xs font-semibold text-[#15803D] hover:underline"
+          className="mt-2 inline-flex w-fit cursor-pointer items-center gap-1 text-xs font-semibold text-[#0D9488] hover:underline"
         >
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Полное описание и характеристики</span>
@@ -147,7 +147,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
           {product.specs.map((spec) => (
             <div key={spec.label} className="flex items-start justify-between gap-3 py-2">
               <dt className="shrink-0 text-[#6C7B70]">{spec.label}:</dt>
-              <dd className="text-right font-medium text-[#0F241D]">{spec.value}</dd>
+              <dd className="text-right font-medium text-[#0F172A]">{spec.value}</dd>
             </div>
           ))}
         </dl>
@@ -157,7 +157,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
             <div className="mb-1.5 flex items-center justify-between text-xs">
               <span className="font-semibold text-[#435247]">{product.optionLabel}:</span>
               {currentVariant?.sublabel && (
-                <span className="font-medium text-[#15803D] tabular-nums">
+                <span className="font-medium text-[#0D9488] tabular-nums">
                   {currentVariant.sublabel}
                 </span>
               )}
@@ -178,8 +178,8 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
                     onClick={() => setSelectedVariantId(variant.id)}
                     className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors tabular-nums ${
                       active
-                        ? 'border-[#15803D] bg-[#15803D] text-white shadow-xs'
-                        : 'border-[#D4DDD0] bg-white text-[#435247] hover:border-[#15803D] hover:text-[#0F241D]'
+                        ? 'border-[#0D9488] bg-[#0D9488] text-white shadow-xs'
+                        : 'border-[#D4DDD0] bg-white text-[#435247] hover:border-[#0D9488] hover:text-[#0F172A]'
                     }`}
                   >
                     {variant.label}
@@ -194,7 +194,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
           <div className="mt-3.5">
             <div className="mb-1.5 flex items-center justify-between text-xs">
               <span className="font-semibold text-[#435247]">Цвет поликарбоната:</span>
-              <span className="font-medium text-[#0F241D]">{selectedColor}</span>
+              <span className="font-medium text-[#0F172A]">{selectedColor}</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {product.colors.map((color) => {
@@ -207,8 +207,8 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
                     onClick={() => setSelectedColor(color)}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
                       active
-                        ? 'border-[#15803D] bg-[#15803D] text-white'
-                        : 'border-[#E0E6DA] bg-white text-[#435247] hover:border-[#15803D]'
+                        ? 'border-[#0D9488] bg-[#0D9488] text-white'
+                        : 'border-[#E0E6DA] bg-white text-[#435247] hover:border-[#0D9488]'
                     }`}
                   >
                     <span
@@ -230,7 +230,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
         <div className="mt-auto pt-5">
           <div className="border-t border-[#EEF2EA] pt-4">
             <div className="flex items-baseline gap-2">
-              <span className="font-display text-2xl font-extrabold text-[#0F241D] tabular-nums">
+              <span className="font-display text-2xl font-extrabold text-[#0F172A] tabular-nums">
                 {currentVariant?.price} руб.
               </span>
               {currentVariant?.oldPrice && currentVariant.oldPrice > currentVariant.price && (
@@ -244,7 +244,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
               <button
                 type="button"
                 onClick={handleJumpToInstallment}
-                className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#15803D] hover:underline tabular-nums"
+                className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#0D9488] hover:underline tabular-nums"
               >
                 <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Рассрочка 0%: первый взнос {firstInstallmentPay} руб.</span>
@@ -258,7 +258,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
               <button
                 type="button"
                 onClick={openCartDrawer}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#15803D] bg-[#DCFCE7] px-3 py-2.5 text-sm font-semibold text-[#15803D] transition-colors hover:bg-[#15803D] hover:text-white"
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0D9488] bg-[#CCFBF1] px-3 py-2.5 text-sm font-semibold text-[#0D9488] transition-colors hover:bg-[#0D9488] hover:text-white"
               >
                 <ShoppingCart className="h-4 w-4" aria-hidden="true" />
                 <span>В заказе ({inCartCount})</span>
@@ -267,7 +267,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#15803D] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#166534] active:scale-[0.98]"
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0D9488] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#0F766E] active:scale-[0.98]"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>В заявку</span>
@@ -277,7 +277,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
             <button
               type="button"
               onClick={() => handleOrder(false)}
-              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#C2410C] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#9A3412] active:scale-[0.98]"
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#B45309] active:scale-[0.98]"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span>Быстрый заказ</span>

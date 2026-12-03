@@ -198,7 +198,7 @@ export function mergeCatalogWithDefaults(raw: Partial<CatalogData>): CatalogData
       viberUrl: raw.company?.viberUrl || 'viber://chat?number=%2B375259057218',
       viberPhone: raw.company?.viberPhone || '+375 (25) 905-72-18',
       instagramUrl: raw.company?.instagramUrl || 'https://www.instagram.com/borikov.nikolay',
-      tiktokUrl: raw.company?.tiktokUrl || 'https://www.tiktok.com/@borikovnikolai',
+      tiktokUrl: raw.company?.tiktokUrl || 'https://www.tiktok.com/@tepliza123?_r=1',
       legalNameHint: raw.company?.legalNameHint || 'Реквизиты: УНП 791383026',
     },
     categories: raw.categories?.length ? raw.categories : DEFAULT_CATEGORIES,

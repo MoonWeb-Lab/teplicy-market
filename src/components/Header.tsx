@@ -52,8 +52,8 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2E0D6] bg-white">
-      <div className="bg-[#0F241D] text-[11px] text-[#DCE8E2] sm:text-xs">
+    <header className="sticky top-0 z-40 border-b border-[#CBD5E1] bg-white">
+      <div className="bg-[#0F172A] text-[11px] text-[#DCE8E2] sm:text-xs">
         <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-3 py-1.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="hidden items-center gap-4 sm:flex">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#86EFAC]">
@@ -95,7 +95,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => scrollToSection('catalog')}
-              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#15803D] px-3 py-1.5 text-[13px] font-bold text-white shadow-2xs transition-colors active:scale-[0.98]"
+              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0D9488] px-3 py-1.5 text-[13px] font-bold text-white shadow-2xs transition-colors active:scale-[0.98]"
             >
               <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Каталог</span>
@@ -116,7 +116,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2 text-[#0F241D] transition-opacity hover:opacity-85 sm:gap-2.5"
+            className="flex shrink-0 items-center gap-2 text-[#0F172A] transition-opacity hover:opacity-85 sm:gap-2.5"
             aria-label="На главную Теплицы-маркет"
           >
             <img
@@ -125,14 +125,14 @@ export function Header() {
               className="h-9 w-9 shrink-0 rounded-full border border-[#D4DDD0] object-cover shadow-2xs sm:h-11 sm:w-11"
             />
             <span className="font-display whitespace-nowrap text-[18px] font-extrabold tracking-tight sm:text-[22px] lg:text-[23px]">
-              Теплицы<span className="text-[#15803D]">-маркет</span>
+              Теплицы<span className="text-[#0D9488]">-маркет</span>
             </span>
           </Link>
 
           <button
             type="button"
             onClick={() => scrollToSection('catalog')}
-            className="hidden cursor-pointer items-center gap-1.5 rounded-xl bg-[#DCFCE7] px-3 py-1.5 text-xs font-bold text-[#15803D] transition-colors hover:bg-[#15803D] hover:text-white sm:inline-flex"
+            className="hidden cursor-pointer items-center gap-1.5 rounded-xl bg-[#CCFBF1] px-3 py-1.5 text-xs font-bold text-[#0D9488] transition-colors hover:bg-[#0D9488] hover:text-white sm:inline-flex"
           >
             <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Каталог</span>
@@ -147,8 +147,8 @@ export function Header() {
               className={({ isActive }) =>
                 `rounded-lg px-2 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[13px] ${
                   isActive
-                    ? 'bg-[#DCFCE7] font-semibold text-[#15803D]'
-                    : 'text-[#374A43] hover:bg-[#ECEEE7] hover:text-[#0F241D]'
+                    ? 'bg-[#CCFBF1] font-semibold text-[#0D9488]'
+                    : 'text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]'
                 }`
               }
             >
@@ -158,7 +158,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => scrollToSection('contacts')}
-            className="cursor-pointer rounded-lg px-2 py-1.5 text-[12.5px] font-medium whitespace-nowrap text-[#374A43] transition-colors hover:bg-[#ECEEE7] hover:text-[#0F241D] 2xl:px-2.5 2xl:text-[13px]"
+            className="cursor-pointer rounded-lg px-2 py-1.5 text-[12.5px] font-medium whitespace-nowrap text-[#475569] transition-colors hover:bg-[#E2E8F0] hover:text-[#0F172A] 2xl:px-2.5 2xl:text-[13px]"
           >
             Контакты
           </button>
@@ -169,11 +169,11 @@ export function Header() {
             type="button"
             onClick={openCartDrawer}
             aria-label={`Открыть список заказа (${cartCount})`}
-            className="relative inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D4DDD0] bg-[#FAF9F5] px-2 py-1.5 text-xs font-semibold text-[#0F241D] transition-colors hover:border-[#15803D] hover:text-[#15803D] sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
+            className="relative inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D4DDD0] bg-[#F8FAFC] px-2 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#0D9488] hover:text-[#0D9488] sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
           >
-            <ShoppingCart className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+            <ShoppingCart className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
             <span className="hidden sm:inline">Заказ</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#15803D] px-1.5 text-[11px] font-bold text-white tabular-nums">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0D9488] px-1.5 text-[11px] font-bold text-white tabular-nums">
               {cartCount}
             </span>
           </button>
@@ -182,7 +182,7 @@ export function Header() {
             type="button"
             onClick={handleOpenCall}
             aria-label="Заказать звонок"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#C2410C] text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#9A3412] active:scale-[0.98] sm:h-auto sm:w-auto sm:px-3.5 sm:py-2 sm:text-sm"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D97706] text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#B45309] active:scale-[0.98] sm:h-auto sm:w-auto sm:px-3.5 sm:py-2 sm:text-sm"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Заказать звонок</span>
@@ -191,7 +191,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-[#D4DDD0] bg-white text-[#0F241D] transition-colors hover:bg-[#ECEEE7] sm:h-10 sm:w-10 xl:hidden"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-[#D4DDD0] bg-white text-[#0F172A] transition-colors hover:bg-[#E2E8F0] sm:h-10 sm:w-10 xl:hidden"
             aria-label={mobileOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={mobileOpen}
           >
@@ -207,13 +207,13 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={SPRING_SNAPPY}
-            className="border-t border-[#E2E0D6] bg-white xl:hidden"
+            className="border-t border-[#CBD5E1] bg-white xl:hidden"
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="Мобильное меню">
               <button
                 type="button"
                 onClick={() => scrollToSection('catalog')}
-                className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#DCFCE7] px-4 py-3 text-left text-[15px] font-bold text-[#15803D]"
+                className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#CCFBF1] px-4 py-3 text-left text-[15px] font-bold text-[#0D9488]"
               >
                 <LayoutGrid className="h-4 w-4" aria-hidden="true" />
                 <span>Каталог</span>
@@ -226,8 +226,8 @@ export function Header() {
                   className={({ isActive }) =>
                     `rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#DCFCE7] font-semibold text-[#15803D]'
-                        : 'text-[#0F241D] hover:bg-[#ECEEE7]'
+                        ? 'bg-[#CCFBF1] font-semibold text-[#0D9488]'
+                        : 'text-[#0F172A] hover:bg-[#E2E8F0]'
                     }`
                   }
                 >
@@ -237,9 +237,9 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => scrollToSection('contacts')}
-                className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#D4DDD0] bg-[#FAF9F5] px-4 py-3 text-left text-[15px] font-bold text-[#0F241D] hover:bg-[#ECEEE7]"
+                className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#D4DDD0] bg-[#F8FAFC] px-4 py-3 text-left text-[15px] font-bold text-[#0F172A] hover:bg-[#E2E8F0]"
               >
-                <Phone className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
                 <span>Контакты</span>
               </button>
             </nav>

@@ -26,12 +26,12 @@ export function AccessoriesPage() {
       <section className="border-b border-[#E3E8DE] bg-white py-6 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#6C7B70]">
-            <Link to="/" className="hover:text-[#15803D]">Главная</Link>
+            <Link to="/" className="hover:text-[#0D9488]">Главная</Link>
             <span>/</span>
-            <span className="font-medium text-[#0F241D]">Комплектующие</span>
+            <span className="font-medium text-[#0F172A]">Комплектующие</span>
           </div>
 
-          <h1 className="font-display mt-3 text-2xl font-extrabold text-[#0F241D] sm:mt-4 sm:text-4xl">
+          <h1 className="font-display mt-3 text-2xl font-extrabold text-[#0F172A] sm:mt-4 sm:text-4xl">
             Комплектующие для монтажа поликарбоната
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#435247] sm:mt-2.5 sm:text-base">
@@ -63,12 +63,12 @@ export function AccessoriesPage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <h2 className="font-display text-base font-bold text-[#0F241D]">{item.title}</h2>
+                    <h2 className="font-display text-base font-bold text-[#0F172A]">{item.title}</h2>
                     <p className="mt-1.5 text-sm text-[#435247]">{item.note}</p>
 
                     <div className="mt-auto border-t border-[#EEF2EA] pt-4">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="font-display text-lg font-extrabold text-[#15803D] tabular-nums">
+                        <span className="font-display text-lg font-extrabold text-[#0D9488] tabular-nums">
                           {item.price ? `${item.price} руб.` : 'Цена по запросу'}
                         </span>
                       </div>
@@ -78,7 +78,7 @@ export function AccessoriesPage() {
                           <button
                             type="button"
                             onClick={openCartDrawer}
-                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#15803D] bg-[#DCFCE7] px-3 py-2 text-xs font-semibold text-[#15803D]"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0D9488] bg-[#CCFBF1] px-3 py-2 text-xs font-semibold text-[#0D9488]"
                           >
                             <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>В заказе ({inCartCount})</span>
@@ -95,7 +95,7 @@ export function AccessoriesPage() {
                                 image: item.image,
                               })
                             }
-                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#15803D] px-3 py-2 text-xs font-semibold text-white hover:bg-[#166534]"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0D9488] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>В заявку</span>
@@ -112,7 +112,7 @@ export function AccessoriesPage() {
                               isInstallment: false,
                             })
                           }
-                          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#C2410C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#9A3412]"
+                          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-2 text-xs font-semibold text-white hover:bg-[#B45309]"
                         >
                           <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Уточнить</span>

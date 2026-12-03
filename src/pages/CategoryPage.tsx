@@ -109,14 +109,14 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
       <section className="border-b border-[#E3E8DE] bg-white py-6 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#6C7B70]">
-            <Link to="/" className="hover:text-[#15803D]">Главная</Link>
+            <Link to="/" className="hover:text-[#0D9488]">Главная</Link>
             <span>/</span>
-            <span className="font-medium text-[#0F241D]">{catMeta.title}</span>
+            <span className="font-medium text-[#0F172A]">{catMeta.title}</span>
           </div>
 
           <div className="mt-3 flex flex-col justify-between gap-3 sm:mt-4 sm:gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#0F241D] sm:text-4xl">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
                 {catMeta.title}
               </h1>
               {catMeta.subtitle && (
@@ -133,7 +133,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Поиск по названию или размеру..."
                 aria-label="Поиск в категории"
-                className="w-full rounded-xl border border-[#D4DDD0] bg-[#F6F7F4] px-3.5 py-2.5 text-sm text-[#0F241D] placeholder:text-[#6C7B70] focus:border-[#15803D] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#6C7B70] focus:border-[#0D9488] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -142,31 +142,31 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
             <div className="mt-6 flex flex-wrap gap-2">
               <a
                 href="#catalog-grid"
-                className="rounded-lg bg-[#DCFCE7] px-3 py-1.5 text-xs font-semibold text-[#15803D]"
+                className="rounded-lg bg-[#CCFBF1] px-3 py-1.5 text-xs font-semibold text-[#0D9488]"
               >
                 Каталог теплиц
               </a>
               <a
                 href="#rassrochka"
-                className="rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#15803D]"
+                className="rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#0D9488]"
               >
                 Рассрочка 0%
               </a>
               <a
                 href="#installation"
-                className="rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#15803D]"
+                className="rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#0D9488]"
               >
                 Стоимость сборки
               </a>
               <a
                 href="#delivery"
-                className="rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#15803D]"
+                className="rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#0D9488]"
               >
                 Доставка по РБ
               </a>
               <Link
                 to="/komplektuyushchie"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#15803D]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#DCE4D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#435247] hover:border-[#0D9488]"
               >
                 <span>Комплектующие</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
             </div>
           ) : items.length === 0 ? (
             <div className="rounded-2xl border border-[#DCE4D5] bg-white p-8 text-center sm:p-10">
-              <p className="text-base font-medium text-[#0F241D]">
+              <p className="text-base font-medium text-[#0F172A]">
                 {search.trim()
                   ? `По запросу «${search}» ничего не найдено.`
                   : 'В этом разделе пока нет доступных позиций.'}
@@ -195,7 +195,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="mt-3 cursor-pointer rounded-xl bg-[#15803D] px-4 py-2 text-sm font-semibold text-white"
+                  className="mt-3 cursor-pointer rounded-xl bg-[#0D9488] px-4 py-2 text-sm font-semibold text-white"
                 >
                   Показать все модели
                 </button>

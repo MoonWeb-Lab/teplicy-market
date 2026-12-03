@@ -115,7 +115,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         {(product.badge || discount > 0) && (
           <div className="mb-2 flex flex-wrap items-center gap-1.5">
             {product.badge && (

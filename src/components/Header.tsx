@@ -65,7 +65,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-[#CBD5E1] bg-white/95 backdrop-blur-md">
       {/* Top utility ribbon: compact schedule on desktop, phones + quick buttons on mobile */}
       <div className="bg-[#0F172A] text-[11px] text-[#CBD5E1] sm:text-xs">
-        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-3 py-1.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-3.5 py-1.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="hidden items-center gap-4 sm:flex">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[#22D3EE]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -121,17 +121,17 @@ export function Header() {
             <button
               type="button"
               onClick={() => scrollToSection('catalog')}
-              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0E7490] px-3 py-1.5 text-[13px] font-bold text-white transition-transform active:scale-[0.98]"
+              className="inline-flex min-h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#0E7490] px-2.5 py-1 text-xs font-bold text-white transition-transform active:scale-[0.98]"
             >
-              <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Каталог</span>
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('contacts')}
-              className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#334155] bg-[#1E293B] px-3 py-1.5 text-[13px] font-bold text-white transition-transform active:scale-[0.98]"
+              className="inline-flex min-h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#334155] bg-[#1E293B] px-2.5 py-1 text-xs font-bold text-white transition-transform active:scale-[0.98]"
             >
-              <Phone className="h-4 w-4 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
               <span>Контакты</span>
             </button>
           </div>
@@ -139,7 +139,7 @@ export function Header() {
       </div>
 
       {/* Main showroom row: brand lockup left, phone block + cart + CTA right */}
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3 sm:h-[60px] sm:px-6">
+      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 px-3.5 sm:h-[60px] sm:gap-3 sm:px-6">
         <Link
           to="/"
           className="flex shrink-0 items-center gap-2.5 text-[#0F172A] transition-opacity hover:opacity-85"

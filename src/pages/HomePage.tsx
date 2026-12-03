@@ -77,9 +77,9 @@ export function HomePage() {
       />
 
       {/* Light Editorial Split Showroom Hero */}
-      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-8 sm:py-12 lg:py-14">
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-6 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left column */}
             <motion.div
               variants={reduceMotion ? undefined : STAGGER_CONTAINER}
@@ -96,31 +96,31 @@ export function HomePage() {
               </motion.span>
               <motion.h1
                 variants={reduceMotion ? undefined : STAGGER_ITEM}
-                className="font-display mt-4 text-2xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-[42px]"
+                className="font-display mt-3 text-[26px] font-extrabold leading-[1.14] tracking-tight text-[#0F172A] sm:mt-4 sm:text-[42px]"
               >
                 {hero.title}
               </motion.h1>
               <motion.p
                 variants={reduceMotion ? undefined : STAGGER_ITEM}
-                className="mt-4 max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base"
+                className="mt-3 max-w-xl text-sm leading-relaxed text-[#475569] sm:mt-4 sm:text-base"
               >
                 {hero.subtitle}
               </motion.p>
 
               <motion.div
                 variants={reduceMotion ? undefined : STAGGER_ITEM}
-                className="mt-6 flex flex-wrap gap-3"
+                className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3"
               >
                 <a
                   href="#catalog"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#D97706] px-5 py-3 text-sm font-bold text-white shadow-xs transition-all duration-150 hover:bg-[#B45309] active:scale-[0.98] sm:px-6 sm:py-3.5"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D97706] px-5 py-3 text-sm font-bold text-white shadow-xs transition-all duration-150 hover:bg-[#B45309] active:scale-[0.98] sm:w-auto sm:px-6 sm:py-3.5"
                 >
                   <span>{hero.primaryCtaText}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#rassrochka"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-sm font-bold text-[#0F172A] transition-colors duration-150 hover:border-[#0E7490] hover:bg-[#ECFEFF] hover:text-[#0E7490] active:scale-[0.98] sm:px-5 sm:py-3.5"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-sm font-bold text-[#0F172A] transition-colors duration-150 hover:border-[#0E7490] hover:bg-[#ECFEFF] hover:text-[#0E7490] active:scale-[0.98] sm:w-auto sm:px-5 sm:py-3.5"
                 >
                   <span>{hero.secondaryCtaText}</span>
                 </a>
@@ -128,26 +128,28 @@ export function HomePage() {
 
               <motion.div
                 variants={reduceMotion ? undefined : STAGGER_ITEM}
-                className="mt-7 grid grid-cols-2 gap-4 border-t border-[#E2E8F0] pt-5 sm:grid-cols-3"
+                className="mt-5 grid grid-cols-3 gap-2 border-t border-[#E2E8F0] pt-4 sm:mt-7 sm:gap-4 sm:pt-5"
               >
                 {(hero.stats ?? DEFAULT_HERO.stats).map((stat, idx) => (
-                  <div key={stat.label} className={idx === 2 ? 'col-span-2 sm:col-span-1' : ''}>
+                  <div key={stat.label}>
                     <p
-                      className={`font-display text-lg font-extrabold tabular-nums sm:text-xl ${
+                      className={`font-display text-sm font-extrabold leading-tight tabular-nums sm:text-xl ${
                         idx === 2 ? 'text-[#0E7490]' : 'text-[#0F172A]'
                       }`}
                     >
                       {stat.value}
                     </p>
-                    <p className="mt-0.5 text-xs font-medium text-[#64748B]">{stat.label}</p>
+                    <p className="mt-0.5 text-[11px] font-medium leading-snug text-[#64748B] sm:text-xs">
+                      {stat.label}
+                    </p>
                   </div>
                 ))}
               </motion.div>
             </motion.div>
 
-            {/* Right column: Single seamless showcase card without nested boxes */}
+            {/* Right column */}
             <div className="order-2 lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-[#1E293B] bg-[#0F172A] shadow-xl">
+              <div className="overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0F172A] shadow-xl sm:rounded-3xl">
                 <img
                   src={assetUrl(activeHeroSrc)}
                   alt={hero.title}
@@ -197,28 +199,28 @@ export function HomePage() {
       </section>
 
       {/* Dark Architectural Standards Strip */}
-      <section className="border-b border-[#1E293B] bg-[#0F172A] py-8 text-white sm:py-10">
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <div className="grid divide-y divide-[#1E293B] sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:grid-cols-4 lg:gap-8">
             {benefits.map((b, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
               return (
                 <div
                   key={`${b.title}-${i}`}
-                  className="border-b border-[#1E293B] pb-5 last:border-b-0 last:pb-0 sm:border-b-0 sm:border-l sm:pb-0 sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
+                  className="py-4 first:pt-1 last:pb-1 sm:border-l sm:border-[#1E293B] sm:py-0 sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0E7490]/25 text-[#22D3EE]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0E7490]/25 text-[#22D3EE] sm:h-9 sm:w-9">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="font-display text-xs font-extrabold tracking-wider text-[#64748B] tabular-nums">
                       0{i + 1}
                     </span>
                   </div>
-                  <h2 className="font-display mt-3 text-base font-bold text-white">
+                  <h2 className="font-display mt-2.5 text-base font-bold text-white sm:mt-3">
                     {b.title}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8] sm:text-sm">{b.text}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8] sm:mt-1.5 sm:text-sm">{b.text}</p>
                 </div>
               );
             })}
@@ -227,7 +229,7 @@ export function HomePage() {
       </section>
 
       {/* Compact Directory Index Cards */}
-      <section id="catalog" className="scroll-mt-24 bg-[#F8FAFC] py-12 sm:py-16">
+      <section id="catalog" className="scroll-mt-24 bg-[#F8FAFC] py-8 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
             <div>
@@ -243,21 +245,21 @@ export function HomePage() {
             </div>
             <Link
               to="/teplicy"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0E7490] hover:underline"
+              className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#0E7490] hover:underline sm:mt-0"
             >
               <span>Открыть все теплицы</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {categoryDirectory.map((cat) => (
               <Link
                 key={cat.to}
                 to={cat.to}
                 className="group flex items-stretch overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E7490] hover:shadow-md"
               >
-                <div className="w-28 shrink-0 overflow-hidden bg-[#F1F5F9] sm:w-32">
+                <div className="w-24 shrink-0 overflow-hidden bg-[#F1F5F9] sm:w-32">
                   <img
                     src={assetUrl(cat.image)}
                     alt={cat.title}
@@ -267,7 +269,7 @@ export function HomePage() {
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
+                <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-4">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-block rounded-md bg-[#ECFEFF] px-2 py-0.5 text-[11px] font-bold text-[#0E7490] tabular-nums">
@@ -278,7 +280,7 @@ export function HomePage() {
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="font-display mt-2 text-sm font-extrabold leading-snug text-[#0F172A] sm:text-base">
+                    <h3 className="font-display mt-1.5 text-sm font-extrabold leading-snug text-[#0F172A] sm:mt-2 sm:text-base">
                       {cat.title}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#64748B]">

@@ -19,7 +19,7 @@ export function InstallmentPage() {
         canonicalPath="/rassrochka"
       />
 
-      <section className="border-b border-[#1E293B] bg-[#0F172A] py-7 text-white sm:py-11">
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
             <Link to="/" className="hover:text-[#22D3EE]">Главная</Link>

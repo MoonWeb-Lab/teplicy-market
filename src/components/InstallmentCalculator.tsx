@@ -68,10 +68,10 @@ export function InstallmentCalculator() {
   ];
 
   return (
-    <section id="rassrochka" className="scroll-mt-24 border-y border-[#E2E8F0] bg-[#F1F5F9] py-12 sm:py-16">
+    <section id="rassrochka" className="scroll-mt-24 border-y border-[#E2E8F0] bg-[#F1F5F9] py-8 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-          {/* Left column: Heading directly on canvas + single dark configurator card */}
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* Left column */}
           <div className="lg:col-span-5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-3 py-1 text-xs font-bold text-[#0E7490]">
               <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -85,8 +85,8 @@ export function InstallmentCalculator() {
             </p>
 
             {activeProduct && (
-              <div className="mt-6 rounded-2xl border border-[#1E293B] bg-[#0F172A] p-5 text-white shadow-sm">
-                <div className="space-y-3.5">
+              <div className="mt-5 rounded-2xl border border-[#1E293B] bg-[#0F172A] p-4 text-white shadow-sm sm:mt-6 sm:p-5">
+                <div className="space-y-3">
                   <div>
                     <label
                       htmlFor="installment-model"
@@ -135,9 +135,9 @@ export function InstallmentCalculator() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#1E293B] pt-4">
+                <div className="mt-4 flex items-center justify-between border-t border-[#1E293B] pt-3.5">
                   <span className="text-xs text-[#94A3B8]">Итого (переплата 0 руб.):</span>
-                  <span className="font-display text-2xl font-extrabold text-[#22D3EE] tabular-nums">
+                  <span className="font-display text-xl font-extrabold text-[#22D3EE] tabular-nums sm:text-2xl">
                     {total} руб.
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export function InstallmentCalculator() {
                       isInstallment: true,
                     })
                   }
-                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D97706] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#B45309]"
+                  className="mt-3.5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D97706] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#B45309]"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Оформить в рассрочку 0%</span>
@@ -161,27 +161,32 @@ export function InstallmentCalculator() {
             )}
           </div>
 
-          {/* Right column: Single flat white step cards directly on section canvas */}
-          <div className="space-y-4 lg:col-span-7">
+          {/* Right column: compact mobile header-aligned step cards */}
+          <div className="space-y-3 sm:space-y-4 lg:col-span-7">
             {steps.map((step) => (
               <div
                 key={step.num}
-                className="flex flex-col gap-3 rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-2xs transition-colors hover:border-[#0E7490] sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs transition-colors hover:border-[#0E7490] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5"
               >
-                <div className="flex items-start gap-4 sm:items-center">
+                <div className="flex items-start gap-3 sm:items-center sm:gap-4">
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-sm font-extrabold tabular-nums ${step.dotBg}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-xs font-extrabold tabular-nums sm:h-10 sm:w-10 sm:text-sm ${step.dotBg}`}
                   >
                     {step.num}
                   </span>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#0E7490]">
-                      {step.title}
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#475569]">{step.text}</p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#0E7490] sm:text-xs">
+                        {step.title}
+                      </p>
+                      <span className="font-display shrink-0 text-lg font-extrabold text-[#0F172A] tabular-nums sm:hidden">
+                        {step.amount} руб.
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#475569] sm:text-sm">{step.text}</p>
                   </div>
                 </div>
-                <div className="shrink-0 pl-[56px] sm:pl-4 sm:text-right">
+                <div className="hidden shrink-0 pl-4 text-right sm:block">
                   <span className="font-display text-2xl font-extrabold text-[#0F172A] tabular-nums">
                     {step.amount} руб.
                   </span>

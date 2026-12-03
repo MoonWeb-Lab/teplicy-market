@@ -36,9 +36,9 @@ export function FaqSection() {
   const viberHref = catalog?.company.viberUrl ?? 'viber://chat?number=%2B375259057218';
 
   return (
-    <section id="faq" className="scroll-mt-24 bg-[#F8FAFC] py-12 sm:py-16">
+    <section id="faq" className="scroll-mt-24 bg-[#F8FAFC] py-8 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Left sticky intro & direct support card */}
           <div className="lg:sticky lg:top-36 lg:col-span-4">
             <span className="inline-block rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0E7490]">
@@ -87,7 +87,7 @@ export function FaqSection() {
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left sm:gap-4 sm:px-5 sm:py-4"
                   >
                     <span className="font-display text-sm font-bold text-[#0F172A] sm:text-base">
                       {item.q}
@@ -108,7 +108,7 @@ export function FaqSection() {
                         transition={SPRING_SNAPPY}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#F1F5F9] px-5 py-3.5 text-sm leading-relaxed text-[#475569]">
+                        <div className="border-t border-[#F1F5F9] px-4 py-3 text-xs leading-relaxed text-[#475569] sm:px-5 sm:py-3.5 sm:text-sm">
                           {item.a}
                         </div>
                       </motion.div>

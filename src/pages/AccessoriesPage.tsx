@@ -23,7 +23,7 @@ export function AccessoriesPage() {
         canonicalPath="/komplektuyushchie"
       />
 
-      <section className="border-b border-[#1E293B] bg-[#0F172A] py-7 text-white sm:py-11">
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
             <Link to="/" className="hover:text-[#22D3EE]">Главная</Link>
@@ -40,7 +40,7 @@ export function AccessoriesPage() {
         </div>
       </section>
 
-      <section className="bg-[#F8FAFC] py-7 sm:py-12">
+      <section className="bg-[#F8FAFC] py-6 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {accessories.map((item) => {

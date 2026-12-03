@@ -109,7 +109,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
       />
 
       {/* Architectural Dark Navy Header Banner */}
-      <section className="border-b border-[#1E293B] bg-[#0F172A] py-7 text-white sm:py-11">
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-5 text-white sm:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
             <Link to="/" className="hover:text-[#22D3EE]">Главная</Link>
@@ -117,13 +117,13 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
             <span className="font-semibold text-white">{catMeta.title}</span>
           </div>
 
-          <div className="mt-3 flex flex-col justify-between gap-4 sm:mt-4 md:flex-row md:items-end">
+          <div className="mt-2.5 flex flex-col justify-between gap-3.5 sm:mt-4 sm:gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
                 {catMeta.title}
               </h1>
               {catMeta.subtitle && (
-                <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1] sm:mt-2.5 sm:text-base">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1] sm:mt-2.5 sm:text-base">
                   {catMeta.subtitle}
                 </p>
               )}
@@ -145,8 +145,8 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
             </div>
           </div>
 
-          {/* Mobile & Tablet Horizontal Category Switcher */}
-          <div className="mt-5 flex gap-1.5 overflow-x-auto pb-1 lg:hidden">
+          {/* Mobile & Tablet Horizontal Category Switcher (edge-to-edge scroll) */}
+          <div className="-mx-4 mt-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mt-5 lg:hidden">
             {categoriesList.map((c) => {
               const active = c.id === catMeta.id;
               return (
@@ -174,7 +174,7 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
       </section>
 
       {/* Main Workspace: Single unified Sticky Sidebar Left + 2-Col Products Right */}
-      <section id="catalog-grid" className="bg-[#F8FAFC] py-8 sm:py-12">
+      <section id="catalog-grid" className="bg-[#F8FAFC] py-6 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
             <aside className="hidden lg:sticky lg:top-36 lg:col-span-3 lg:block">

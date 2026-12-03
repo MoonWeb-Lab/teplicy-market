@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import { ChevronDown, Phone } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 
@@ -32,8 +32,8 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduceMotion = useReducedMotion();
 
-  const phonePrimary = catalog?.company.phones[0] ?? '+375 (29) 160-68-46';
-  const viberHref = catalog?.company.viberUrl ?? 'viber://chat?number=%2B375259057218';
+  const phones = catalog?.company.phones ?? ['+375 (29) 160-68-46', '+375 (25) 905-72-18'];
+  const phoneList = phones.slice(0, 2);
 
   return (
     <section id="faq" className="scroll-mt-24 bg-[#F8FAFC] py-8 sm:py-14 lg:py-16">
@@ -52,22 +52,27 @@ export function FaqSection() {
             </p>
 
             <div className="mt-5 rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs">
-              <p className="text-xs font-semibold text-[#64748B]">Нужен точный совет по выбору?</p>
-              <a
-                href={`tel:${phonePrimary.replace(/[^+\d]/g, '')}`}
-                className="font-display mt-1 inline-flex items-center gap-2 text-base font-extrabold text-[#0F172A] tabular-nums hover:text-[#0E7490]"
-              >
-                <Phone className="h-4 w-4 text-[#0E7490]" aria-hidden="true" />
-                <span>{phonePrimary}</span>
-              </a>
-              <div className="mt-3">
-                <a
-                  href={viberHref}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#7360F2] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#5E4BD8]"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Задать вопрос в Viber</span>
-                </a>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0E7490]">
+                Позвонить
+              </p>
+              <div className="mt-2.5 flex flex-col gap-2">
+                {phoneList.map((phone, index) => (
+                  <a
+                    key={phone}
+                    href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                    className={
+                      index === 0
+                        ? 'font-display inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0E7490] px-3.5 py-2.5 text-sm font-bold text-white shadow-xs tabular-nums transition-colors hover:bg-[#155E75] active:scale-[0.99]'
+                        : 'font-display inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm font-bold text-[#0F172A] tabular-nums transition-colors hover:border-[#0E7490] hover:bg-[#ECFEFF] hover:text-[#0E7490] active:scale-[0.99]'
+                    }
+                  >
+                    <Phone
+                      className={`h-4 w-4 shrink-0 ${index === 0 ? 'text-white' : 'text-[#0E7490]'}`}
+                      aria-hidden="true"
+                    />
+                    <span>{phone}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>

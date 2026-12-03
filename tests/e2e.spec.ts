@@ -83,6 +83,13 @@ test.describe('Теплицы-маркет E2E verification', () => {
     await expect(page.locator('#featured-greenhouses')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText('Популярные модели в наличии');
 
+    // FAQ call card shows "Позвонить" and two clickable tel: buttons for top phones
+    const faqSection = page.locator('#faq');
+    await expect(faqSection).toContainText('Позвонить');
+    await expect(faqSection.locator('a[href="tel:+375291606846"]')).toBeVisible();
+    await expect(faqSection.locator('a[href="tel:+375259057218"]')).toBeVisible();
+    await expect(faqSection).not.toContainText('Задать вопрос в Viber');
+
     // Verify Catalog and Contacts buttons exist in header
     await expect(page.locator('header').getByRole('button', { name: 'Каталог' }).first()).toBeVisible();
     await expect(page.locator('header').getByRole('button', { name: 'Контакты' }).first()).toBeVisible();

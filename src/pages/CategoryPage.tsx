@@ -173,67 +173,69 @@ export function CategoryPage({ category: propCategory }: { category?: CategoryId
         </div>
       </section>
 
-      {/* Main Workspace: Sticky Desktop Sidebar Left + Spacious 2-Col Products Right */}
-      <section id="catalog-grid" className="bg-[#F8FAFC] py-7 sm:py-12">
+      {/* Main Workspace: Single unified Sticky Sidebar Left + 2-Col Products Right */}
+      <section id="catalog-grid" className="bg-[#F8FAFC] py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-            <aside className="hidden space-y-5 lg:sticky lg:top-32 lg:col-span-3 lg:block">
-              <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs">
-                <h2 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#64748B]">
-                  Разделы каталога
-                </h2>
-                <nav className="mt-3 flex flex-col gap-1" aria-label="Категории товаров">
-                  {categoriesList.map((c) => {
-                    const active = c.id === catMeta.id;
-                    return (
-                      <Link
-                        key={c.id}
-                        to={c.path}
-                        className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                          active
-                            ? 'bg-[#0E7490] text-white shadow-xs'
-                            : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
-                        }`}
-                      >
-                        <span>{c.navLabel}</span>
-                        <ArrowRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
-                      </Link>
-                    );
-                  })}
-                  <Link
-                    to="/komplektuyushchie"
-                    className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-[#334155] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
-                  >
-                    <span>Комплектующие</span>
-                    <ArrowRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
-                  </Link>
-                </nav>
-              </div>
-
-              {catMeta.id === 'greenhouses' && (
-                <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs">
+            <aside className="hidden lg:sticky lg:top-36 lg:col-span-3 lg:block">
+              <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xs">
+                <div className="p-4">
                   <h2 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#64748B]">
-                    На странице
+                    Разделы каталога
                   </h2>
-                  <div className="mt-2.5 flex flex-col gap-1.5 text-xs font-semibold">
-                    <a href="#rassrochka" className="text-[#0E7490] hover:underline">Рассрочка 0% на 3 месяца</a>
-                    <a href="#installation" className="text-[#0E7490] hover:underline">Таблица стоимости сборки</a>
-                    <a href="#delivery" className="text-[#0E7490] hover:underline">Доставка по 4 областям</a>
-                  </div>
+                  <nav className="mt-3 flex flex-col gap-1" aria-label="Категории товаров">
+                    {categoriesList.map((c) => {
+                      const active = c.id === catMeta.id;
+                      return (
+                        <Link
+                          key={c.id}
+                          to={c.path}
+                          className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+                            active
+                              ? 'bg-[#0E7490] text-white shadow-xs'
+                              : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
+                          }`}
+                        >
+                          <span>{c.navLabel}</span>
+                          <ArrowRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+                        </Link>
+                      );
+                    })}
+                    <Link
+                      to="/komplektuyushchie"
+                      className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-[#334155] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                    >
+                      <span>Комплектующие</span>
+                      <ArrowRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+                    </Link>
+                  </nav>
                 </div>
-              )}
 
-              <div className="rounded-2xl border border-[#1E293B] bg-[#0F172A] p-4 text-white">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#22D3EE]">
-                  <Truck className="h-4 w-4" aria-hidden="true" />
-                  <span>Доставка по 4 областям</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1]">
-                  Без предоплаты: оплата после доставки на адрес и осмотра комплектации.
-                </p>
-                <div className="mt-3 flex items-center gap-2 text-xs font-bold text-[#F59E0B]">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  <span>Рассрочка 50 / 25 / 25%</span>
+                {catMeta.id === 'greenhouses' && (
+                  <div className="p-4">
+                    <h2 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#64748B]">
+                      На странице
+                    </h2>
+                    <div className="mt-2.5 flex flex-col gap-2 text-xs font-semibold">
+                      <a href="#rassrochka" className="text-[#0E7490] hover:underline">Рассрочка 0% на 3 месяца</a>
+                      <a href="#installation" className="text-[#0E7490] hover:underline">Таблица стоимости сборки</a>
+                      <a href="#delivery" className="text-[#0E7490] hover:underline">Доставка по 4 областям</a>
+                    </div>
+                  </div>
+                )}
+
+                <div className="bg-[#F8FAFC] p-4">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#0E7490]">
+                    <Truck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Доставка по 4 областям</span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                    Без предоплаты: оплата после доставки на адрес и осмотра комплектации.
+                  </p>
+                  <div className="mt-3 flex items-center gap-2 text-xs font-bold text-[#B45309]">
+                    <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Рассрочка 50 / 25 / 25%</span>
+                  </div>
                 </div>
               </div>
             </aside>

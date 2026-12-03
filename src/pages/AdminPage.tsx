@@ -153,7 +153,7 @@ export function AdminPage() {
       />
       <section className="py-5 pb-24 sm:py-10 md:pb-12">
         <div className="mx-auto max-w-6xl px-3.5 sm:px-6">
-          <div className="rounded-2xl border border-[#CBD5E1] bg-white p-3.5 shadow-sm sm:p-4 lg:sticky lg:top-[132px] lg:z-30">
+          <div className="rounded-2xl border border-[#CBD5E1] bg-white p-3.5 shadow-sm sm:p-4 lg:sticky lg:top-[142px] lg:z-30">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
                 <h1 className="font-display text-lg font-extrabold text-[#0F172A] sm:text-xl">

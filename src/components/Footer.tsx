@@ -38,10 +38,10 @@ export function Footer() {
 
   return (
     <footer id="contacts" className="scroll-mt-24 border-t border-[#1E293B] bg-[#0F172A] text-[#E2E8F0]">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-        {/* Top showcase band: brand identity + fast callback card */}
-        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#1E293B] bg-[#1E293B]/60 p-5 sm:p-7 lg:flex-row lg:items-center">
-          <div className="max-w-xl space-y-3">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+        {/* Flat upper showcase row without wrapper card */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[#1E293B] pb-8 lg:flex-row lg:items-center">
+          <div className="max-w-lg space-y-3">
             <Link to="/" className="inline-flex items-center gap-3 text-white">
               <img
                 src={assetUrl('/images/brand-avatar.jpg')}
@@ -60,7 +60,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:flex-nowrap lg:justify-end">
             <button
               type="button"
               onClick={() =>
@@ -71,24 +71,24 @@ export function Footer() {
                   isInstallment: false,
                 })
               }
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#D97706] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B45309]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#D97706] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-[#B45309] sm:text-sm"
             >
-              <Phone className="h-4 w-4" aria-hidden="true" />
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Заказать звонок</span>
             </button>
             <a
               href={viberHref}
               onClick={handleViberClick}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#7360F2] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5E4BD8]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#7360F2] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white transition-colors hover:bg-[#5E4BD8] sm:text-sm"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Viber: {viberPhone}</span>
             </a>
             <a
               href={company?.instagramUrl ?? 'https://www.instagram.com/borikov.nikolay'}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-3 text-xs font-semibold text-[#E2E8F0] transition-colors hover:border-[#22D3EE] hover:text-white"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#334155] bg-[#1E293B] px-3 py-2.5 text-xs font-semibold whitespace-nowrap text-[#E2E8F0] transition-colors hover:border-[#22D3EE] hover:text-white"
             >
               <span>Instagram</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function Footer() {
               href={company?.tiktokUrl ?? 'https://www.tiktok.com/@tepliza123?_r=1'}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-[#334155] bg-[#0F172A] px-3.5 py-3 text-xs font-semibold text-[#E2E8F0] transition-colors hover:border-[#22D3EE] hover:text-white"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#334155] bg-[#1E293B] px-3 py-2.5 text-xs font-semibold whitespace-nowrap text-[#E2E8F0] transition-colors hover:border-[#22D3EE] hover:text-white"
             >
               <span>TikTok</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
@@ -106,12 +106,12 @@ export function Footer() {
         </div>
 
         {/* Lower 3-column directory */}
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-3 lg:gap-12">
           <div className="space-y-3">
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#22D3EE]">
               Каталог и условия
             </h3>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#CBD5E1]">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-[#CBD5E1]">
               {footerLinks.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="transition-colors hover:text-[#22D3EE]">
@@ -126,7 +126,7 @@ export function Footer() {
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#22D3EE]">
               Телефоны и адрес
             </h3>
-            <ul className="space-y-2 text-sm text-[#CBD5E1]">
+            <ul className="space-y-2.5 text-sm text-[#CBD5E1]">
               {phones.map((phone) => (
                 <li key={phone}>
                   <a
@@ -159,7 +159,7 @@ export function Footer() {
             <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#22D3EE]">
               Реквизиты и документы
             </h3>
-            <div className="space-y-1.5 rounded-2xl border border-[#1E293B] bg-[#0B1120] p-4 text-xs leading-relaxed text-[#CBD5E1]">
+            <div className="space-y-1.5 border-l-2 border-[#1E293B] pl-4 text-xs leading-relaxed text-[#CBD5E1]">
               <p>УНП: {company?.unp ?? '791383026'}</p>
               <p className="break-all">р/с: {company?.iban ?? 'BY77ALFA30132G51780010270000'}</p>
               <p>{company?.bankName ?? 'ЗАО «Альфа-Банк»'}, BIC {company?.bic ?? 'ALFABY2X'}</p>

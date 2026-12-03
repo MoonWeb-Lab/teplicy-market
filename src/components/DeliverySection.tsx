@@ -32,9 +32,9 @@ export function DeliverySection() {
   const deliveryCfg = catalog?.delivery ?? DEFAULT_DELIVERY;
 
   return (
-    <section id="delivery" className="scroll-mt-24 border-y border-[#1E293B] bg-[#0F172A] py-10 text-white sm:py-16 lg:py-20">
+    <section id="delivery" className="scroll-mt-24 border-y border-[#1E293B] bg-[#0F172A] py-12 text-white sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Left column: logistics guarantee cards */}
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#22D3EE]">

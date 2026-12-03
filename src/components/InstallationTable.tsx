@@ -7,7 +7,7 @@ import { SPRING_SNAPPY } from '../lib/motion';
 const INSTALL_TABS = [
   {
     id: 'arch-3m',
-    label: 'Теплицы ширина 3 м',
+    label: 'Ширина 3 м',
     rows: [
       { size: 'Длина 4 метра', price: 'от 140 руб.' },
       { size: 'Длина 6 метров', price: 'от 160 руб.' },
@@ -17,7 +17,7 @@ const INSTALL_TABS = [
   },
   {
     id: 'wide',
-    label: 'Широкие 3,5 и 4 м',
+    label: 'Ширина 3,5 и 4 м',
     rows: [
       { size: 'Длина 4 метра', price: 'от 160 руб.' },
       { size: 'Длина 6 метров', price: 'от 180 руб.' },
@@ -27,7 +27,7 @@ const INSTALL_TABS = [
   },
   {
     id: 'besedki',
-    label: 'Сборка беседок',
+    label: 'Беседки',
     rows: [
       { size: 'Длина 1,9 м (до 8 чел.)', price: 'от 120 руб.' },
       { size: 'Длина 3 м (до 10 чел.)', price: 'от 140 руб.' },
@@ -48,10 +48,10 @@ export function InstallationTable() {
   const activeTab = INSTALL_TABS.find((t) => t.id === activeTabId) ?? INSTALL_TABS[0];
 
   return (
-    <section id="installation" className="scroll-mt-24 bg-[#F8FAFC] py-10 sm:py-16 lg:py-20">
+    <section id="installation" className="scroll-mt-24 bg-[#F8FAFC] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Left column: service overview & CTA */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* Left column */}
           <div className="lg:col-span-5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0E7490]">
               <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
@@ -91,9 +91,9 @@ export function InstallationTable() {
             </button>
           </div>
 
-          {/* Right column: Interactive tabbed price matrix */}
-          <div className="rounded-3xl border border-[#CBD5E1] bg-white p-4 shadow-xs sm:p-6 lg:col-span-7">
-            <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#F1F5F9] p-1">
+          {/* Right column: clean tabs directly above a single bordered table */}
+          <div className="lg:col-span-7">
+            <div className="mb-3 grid grid-cols-3 gap-1.5 rounded-xl border border-[#CBD5E1] bg-white p-1">
               {INSTALL_TABS.map((tab) => {
                 const active = tab.id === activeTabId;
                 return (
@@ -101,7 +101,7 @@ export function InstallationTable() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTabId(tab.id)}
-                    className={`relative flex-1 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                    className={`relative cursor-pointer rounded-lg px-2 py-2 text-center text-xs font-bold transition-colors sm:px-3 ${
                       active ? 'text-white' : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
@@ -118,12 +118,12 @@ export function InstallationTable() {
               })}
             </div>
 
-            <div className="mt-4 overflow-hidden rounded-2xl border border-[#E2E8F0]">
+            <div className="overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xs">
               <table className="w-full text-left text-sm">
                 <thead className="bg-[#0F172A] text-xs uppercase text-[#CBD5E1]">
                   <tr>
-                    <th className="px-5 py-3 font-semibold">Размер конструкции</th>
-                    <th className="px-5 py-3 text-right font-semibold">Стоимость сборки</th>
+                    <th className="px-5 py-3.5 font-semibold">Размер конструкции</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">Стоимость сборки</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0]">

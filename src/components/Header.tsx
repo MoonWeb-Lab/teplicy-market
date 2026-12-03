@@ -139,7 +139,7 @@ export function Header() {
       </div>
 
       {/* Main showroom row: brand lockup left, phone block + cart + CTA right */}
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3 sm:h-[68px] sm:px-6">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-3 sm:h-[60px] sm:px-6">
         <Link
           to="/"
           className="flex shrink-0 items-center gap-2.5 text-[#0F172A] transition-opacity hover:opacity-85"

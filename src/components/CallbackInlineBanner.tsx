@@ -45,7 +45,7 @@ export function CallbackInlineBanner() {
   };
 
   return (
-    <section className="bg-[#F8FAFC] py-8 sm:py-12">
+    <section className="bg-[#F8FAFC] py-10 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#134E5E] to-[#0E7490] px-5 py-7 text-white shadow-md sm:px-10 sm:py-10">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">

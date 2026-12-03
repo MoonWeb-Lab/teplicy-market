@@ -77,10 +77,10 @@ export function HomePage() {
       />
 
       {/* Light Editorial Split Showroom Hero */}
-      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white pb-10 pt-6 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12">
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-8 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left column: Clear hierarchy, CTAs, ledger stats */}
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left column */}
             <motion.div
               variants={reduceMotion ? undefined : STAGGER_CONTAINER}
               initial={reduceMotion ? false : 'hidden'}
@@ -96,13 +96,13 @@ export function HomePage() {
               </motion.span>
               <motion.h1
                 variants={reduceMotion ? undefined : STAGGER_ITEM}
-                className="font-display mt-3.5 text-2xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:mt-4 sm:text-[42px]"
+                className="font-display mt-4 text-2xl font-extrabold leading-[1.12] tracking-tight text-[#0F172A] sm:text-[42px]"
               >
                 {hero.title}
               </motion.h1>
               <motion.p
                 variants={reduceMotion ? undefined : STAGGER_ITEM}
-                className="mt-3 max-w-xl text-sm leading-relaxed text-[#475569] sm:mt-4 sm:text-base"
+                className="mt-4 max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base"
               >
                 {hero.subtitle}
               </motion.p>
@@ -139,42 +139,40 @@ export function HomePage() {
                     >
                       {stat.value}
                     </p>
-                    <p className="text-xs font-medium text-[#64748B]">{stat.label}</p>
+                    <p className="mt-0.5 text-xs font-medium text-[#64748B]">{stat.label}</p>
                   </div>
                 ))}
               </motion.div>
             </motion.div>
 
-            {/* Right column: Dark Steel showcase photo box */}
+            {/* Right column: Single seamless showcase card without nested boxes */}
             <div className="order-2 lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-[#1E293B] bg-[#0F172A] p-2.5 shadow-xl sm:p-3">
-                <div className="overflow-hidden rounded-2xl">
-                  <img
-                    src={assetUrl(activeHeroSrc)}
-                    alt={hero.title}
-                    width={1200}
-                    height={900}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    onError={() => {
-                      if (!useFallbackHero) {
-                        setUseFallbackHero(true);
-                      } else {
-                        setFallbackIdx((i) => (i < FALLBACK_HERO_IMAGES.length - 1 ? i + 1 : i));
-                      }
-                    }}
-                    className="aspect-[4/3] w-full bg-[#1E293B] object-cover"
-                  />
-                </div>
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-[#1E293B] px-4 py-3 text-white">
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+              <div className="overflow-hidden rounded-3xl border border-[#1E293B] bg-[#0F172A] shadow-xl">
+                <img
+                  src={assetUrl(activeHeroSrc)}
+                  alt={hero.title}
+                  width={1200}
+                  height={900}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  onError={() => {
+                    if (!useFallbackHero) {
+                      setUseFallbackHero(true);
+                    } else {
+                      setFallbackIdx((i) => (i < FALLBACK_HERO_IMAGES.length - 1 ? i + 1 : i));
+                    }
+                  }}
+                  className="aspect-[4/3] w-full bg-[#1E293B] object-cover"
+                />
+                <div className="flex flex-col justify-between gap-3 border-t border-[#1E293B] px-4 py-3.5 text-white sm:flex-row sm:items-center sm:px-5 sm:py-4">
+                  <div className="flex items-start gap-2.5 sm:items-center">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#22D3EE] sm:mt-0" aria-hidden="true" />
                     <div>
                       <p className="font-display text-sm font-bold leading-snug text-white">
                         {hero.overlayTitle}
                       </p>
-                      <p className="text-xs text-[#94A3B8]">{hero.overlaySubtitle}</p>
+                      <p className="mt-0.5 text-xs text-[#94A3B8]">{hero.overlaySubtitle}</p>
                     </div>
                   </div>
                   <button
@@ -187,7 +185,7 @@ export function HomePage() {
                         isInstallment: false,
                       })
                     }
-                    className="w-full cursor-pointer rounded-xl bg-[#0E7490] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#22D3EE] hover:text-[#0F172A] sm:w-auto"
+                    className="w-full shrink-0 cursor-pointer rounded-xl bg-[#0E7490] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#22D3EE] hover:text-[#0F172A] sm:w-auto"
                   >
                     {hero.overlayButtonText}
                   </button>
@@ -198,19 +196,22 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Dark Architectural Standards Strip (replaces white icon boxes) */}
-      <section className="border-b border-[#1E293B] bg-[#0F172A] py-7 text-white sm:py-9">
+      {/* Dark Architectural Standards Strip */}
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-8 text-white sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid divide-y divide-[#1E293B] sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {benefits.map((b, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
               return (
-                <div key={`${b.title}-${i}`} className="py-4 sm:py-0 lg:px-5 first:lg:pl-0 last:lg:pr-0">
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0E7490]/25 text-[#22D3EE]">
+                <div
+                  key={`${b.title}-${i}`}
+                  className="border-b border-[#1E293B] pb-5 last:border-b-0 last:pb-0 sm:border-b-0 sm:border-l sm:pb-0 sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0E7490]/25 text-[#22D3EE]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <span className="font-display text-xs font-extrabold text-[#64748B] tabular-nums">
+                    <span className="font-display text-xs font-extrabold tracking-wider text-[#64748B] tabular-nums">
                       0{i + 1}
                     </span>
                   </div>
@@ -226,9 +227,9 @@ export function HomePage() {
       </section>
 
       {/* Compact Directory Index Cards */}
-      <section id="catalog" className="scroll-mt-24 bg-[#F8FAFC] py-9 sm:py-14">
+      <section id="catalog" className="scroll-mt-24 bg-[#F8FAFC] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-3">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0E7490]">
                 Каталог магазина
@@ -236,7 +237,7 @@ export function HomePage() {
               <h2 className="font-display mt-1 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
                 Направления каталога
               </h2>
-              <p className="mt-1 text-sm text-[#475569]">
+              <p className="mt-1.5 text-sm text-[#475569]">
                 Готовые теплицы, усиленные каркасы и дуги, поликарбонат, беседки и фурнитура.
               </p>
             </div>
@@ -249,39 +250,41 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {categoryDirectory.map((cat) => (
               <Link
                 key={cat.to}
                 to={cat.to}
-                className="group flex items-center gap-4 rounded-2xl border border-[#CBD5E1] bg-white p-3.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E7490] hover:shadow-md"
+                className="group flex items-stretch overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E7490] hover:shadow-md"
               >
-                <div className="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F1F5F9]">
+                <div className="w-28 shrink-0 overflow-hidden bg-[#F1F5F9] sm:w-32">
                   <img
                     src={assetUrl(cat.image)}
                     alt={cat.title}
-                    width={192}
-                    height={160}
+                    width={256}
+                    height={200}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-block rounded-full bg-[#ECFEFF] px-2.5 py-0.5 text-[11px] font-bold text-[#0E7490] tabular-nums">
-                      {cat.price}
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0E7490]"
-                      aria-hidden="true"
-                    />
+                <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-block rounded-md bg-[#ECFEFF] px-2 py-0.5 text-[11px] font-bold text-[#0E7490] tabular-nums">
+                        {cat.price}
+                      </span>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0E7490]"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="font-display mt-2 text-sm font-extrabold leading-snug text-[#0F172A] sm:text-base">
+                      {cat.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#64748B]">
+                      {cat.desc}
+                    </p>
                   </div>
-                  <h3 className="font-display mt-1.5 text-sm font-extrabold leading-snug text-[#0F172A] sm:text-base">
-                    {cat.title}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#64748B]">
-                    {cat.desc}
-                  </p>
                 </div>
               </Link>
             ))}

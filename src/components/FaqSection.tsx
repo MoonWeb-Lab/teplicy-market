@@ -36,11 +36,11 @@ export function FaqSection() {
   const viberHref = catalog?.company.viberUrl ?? 'viber://chat?number=%2B375259057218';
 
   return (
-    <section id="faq" className="scroll-mt-24 bg-[#F8FAFC] py-10 sm:py-16 lg:py-20">
+    <section id="faq" className="scroll-mt-24 bg-[#F8FAFC] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Left sticky intro & direct support card */}
-          <div className="lg:sticky lg:top-32 lg:col-span-4">
+          <div className="lg:sticky lg:top-36 lg:col-span-4">
             <span className="inline-block rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0E7490]">
               Частые вопросы
             </span>

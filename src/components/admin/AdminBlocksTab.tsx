@@ -46,7 +46,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Главный экран (Hero)
         </h2>
@@ -56,10 +56,10 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
             <img
               src={assetUrl(hero.heroImage)}
               alt="Главное фото"
-              className="aspect-[4/3] w-full rounded-xl border border-[#DCE4D5] bg-[#EEF2EA] object-cover"
+              className="aspect-[4/3] w-full rounded-xl border border-[#CBD5E1] bg-[#E2E8F0] object-cover"
             />
-            <label className="mt-2 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] px-3 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#CCFBF1]">
-              <ImagePlus className="h-4 w-4 text-[#0D9488]" />
+            <label className="mt-2 flex min-h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F1F5F9] px-3 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#ECFEFF]">
+              <ImagePlus className="h-4 w-4 text-[#0E7490]" />
               <span>Загрузить главное фото</span>
               <input
                 type="file"
@@ -72,78 +72,78 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
 
           <div className="space-y-3 md:col-span-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Верхний бейдж</label>
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">Верхний бейдж</label>
               <input
                 type="text"
                 value={hero.badgeText}
                 onChange={(e) => updateHero({ badgeText: e.target.value })}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Главный заголовок (H1)</label>
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">Главный заголовок (H1)</label>
               <input
                 type="text"
                 value={hero.title}
                 onChange={(e) => updateHero({ title: e.target.value })}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base font-bold sm:text-sm"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base font-bold sm:text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Подзаголовок</label>
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">Подзаголовок</label>
               <textarea
                 rows={2}
                 value={hero.subtitle}
                 onChange={(e) => updateHero({ subtitle: e.target.value })}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Текст оранжевой кнопки</label>
+                <label className="mb-1 block text-xs font-semibold text-[#64748B]">Текст оранжевой кнопки</label>
                 <input
                   type="text"
                   value={hero.primaryCtaText}
                   onChange={(e) => updateHero({ primaryCtaText: e.target.value })}
-                  className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Текст зеленой кнопки</label>
+                <label className="mb-1 block text-xs font-semibold text-[#64748B]">Текст зеленой кнопки</label>
                 <input
                   type="text"
                   value={hero.secondaryCtaText}
                   onChange={(e) => updateHero({ secondaryCtaText: e.target.value })}
-                  className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
                 />
               </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Плашка доставки (заголовок)</label>
+                <label className="mb-1 block text-xs font-semibold text-[#64748B]">Плашка доставки (заголовок)</label>
                 <input
                   type="text"
                   value={hero.overlayTitle}
                   onChange={(e) => updateHero({ overlayTitle: e.target.value })}
-                  className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Плашка доставки (текст)</label>
+                <label className="mb-1 block text-xs font-semibold text-[#64748B]">Плашка доставки (текст)</label>
                 <input
                   type="text"
                   value={hero.overlaySubtitle}
                   onChange={(e) => updateHero({ overlaySubtitle: e.target.value })}
-                  className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Кнопка на плашке</label>
+                <label className="mb-1 block text-xs font-semibold text-[#64748B]">Кнопка на плашке</label>
                 <input
                   type="text"
                   value={hero.overlayButtonText}
                   onChange={(e) => updateHero({ overlayButtonText: e.target.value })}
-                  className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+                  className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
                 />
               </div>
             </div>
@@ -151,7 +151,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Преимущества (4 карточки на главной)
         </h2>
@@ -168,7 +168,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.benefits = arr;
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base font-bold sm:text-sm"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base font-bold sm:text-sm"
               />
               <textarea
                 rows={2}
@@ -180,20 +180,20 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.benefits = arr;
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base sm:text-xs"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base sm:text-xs"
               />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Блок и калькулятор рассрочки
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Заголовок блока</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Заголовок блока</label>
             <input
               type="text"
               value={installment.title}
@@ -202,11 +202,11 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                 next.installment = { ...installment, title: e.target.value };
                 setDraft(next);
               }}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Подзаголовок</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Подзаголовок</label>
             <input
               type="text"
               value={installment.subtitle}
@@ -215,7 +215,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                 next.installment = { ...installment, subtitle: e.target.value };
                 setDraft(next);
               }}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
         </div>
@@ -226,7 +226,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
             ['step3Title', 'step3Text', 'Шаг 3'],
           ] as const).map(([tKey, dKey, label]) => (
             <div key={tKey} className="space-y-2 rounded-xl border border-[#E3E8DE] bg-[#FAFBF8] p-3">
-              <span className="text-[11px] font-bold uppercase text-[#0D9488]">{label}</span>
+              <span className="text-[11px] font-bold uppercase text-[#0E7490]">{label}</span>
               <input
                 type="text"
                 value={installment[tKey]}
@@ -235,7 +235,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.installment = { ...installment, [tKey]: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base font-bold sm:text-xs"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base font-bold sm:text-xs"
               />
               <textarea
                 rows={2}
@@ -245,21 +245,21 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.installment = { ...installment, [dKey]: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base sm:text-xs"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base sm:text-xs"
               />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Условия доставки и оплаты
         </h2>
         <div className="mt-3 space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Заголовок раздела</label>
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">Заголовок раздела</label>
               <input
                 type="text"
                 value={delivery.title}
@@ -268,11 +268,11 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.delivery = { ...delivery, title: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Подзаголовок</label>
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">Подзаголовок</label>
               <input
                 type="text"
                 value={delivery.subtitle}
@@ -281,7 +281,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.delivery = { ...delivery, subtitle: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
               />
             </div>
           </div>
@@ -295,7 +295,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.delivery = { ...delivery, card1Title: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base font-bold sm:text-xs"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base font-bold sm:text-xs"
               />
               <textarea
                 rows={2}
@@ -305,7 +305,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.delivery = { ...delivery, card1Text: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base sm:text-xs"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base sm:text-xs"
               />
             </div>
             <div className="space-y-2 rounded-xl border border-[#E3E8DE] bg-[#FAFBF8] p-3">
@@ -317,7 +317,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.delivery = { ...delivery, card2Title: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base font-bold sm:text-xs"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base font-bold sm:text-xs"
               />
               <textarea
                 rows={2}
@@ -327,20 +327,20 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.delivery = { ...delivery, card2Text: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-lg border border-[#D4DDD0] bg-white px-2.5 py-1.5 text-base sm:text-xs"
+                className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-base sm:text-xs"
               />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
           Шапка и подвал сайта
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Плашка сверху слева (доставка)</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Плашка сверху слева (доставка)</label>
             <input
               type="text"
               value={header.topBadgeText}
@@ -349,11 +349,11 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                 next.header = { ...header, topBadgeText: e.target.value };
                 setDraft(next);
               }}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Адрес и время в верхней полосе</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Адрес и время в верхней полосе</label>
             <input
               type="text"
               value={header.topScheduleText}
@@ -362,14 +362,14 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                 next.header = { ...header, topScheduleText: e.target.value };
                 setDraft(next);
               }}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
         </div>
 
         <div className="mt-4">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase text-[#6C7B70]">Пункты меню в шапке и подвале</span>
+            <span className="text-xs font-bold uppercase text-[#64748B]">Пункты меню в шапке и подвале</span>
             <button
               type="button"
               onClick={() => {
@@ -379,7 +379,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                 next.header = { ...header, navLinks: links };
                 setDraft(next);
               }}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#CCFBF1] px-2.5 py-1 text-xs font-semibold text-[#0D9488]"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#ECFEFF] px-2.5 py-1 text-xs font-semibold text-[#0E7490]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Пункт меню</span>
@@ -398,7 +398,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                     next.header = { ...header, navLinks: links };
                     setDraft(next);
                   }}
-                  className="flex-1 rounded-lg border border-[#D4DDD0] px-2.5 py-1.5 text-base font-medium sm:text-xs"
+                  className="flex-1 rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-base font-medium sm:text-xs"
                 />
                 <input
                   type="text"
@@ -410,7 +410,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                     next.header = { ...header, navLinks: links };
                     setDraft(next);
                   }}
-                  className="w-36 rounded-lg border border-[#D4DDD0] px-2.5 py-1.5 text-base text-[#435247] sm:text-xs"
+                  className="w-36 rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-base text-[#475569] sm:text-xs"
                 />
                 <button
                   type="button"
@@ -421,9 +421,9 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                     next.header = { ...header, navLinks: links };
                     setDraft(next);
                   }}
-                  className="cursor-pointer rounded-lg border border-[#D4DDD0] px-2.5 py-1.5 text-xs"
+                  className="cursor-pointer rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-xs"
                 >
-                  {item.visible !== false ? <Eye className="h-4 w-4 text-[#0D9488]" /> : <EyeOff className="h-4 w-4 text-amber-600" />}
+                  {item.visible !== false ? <Eye className="h-4 w-4 text-[#0E7490]" /> : <EyeOff className="h-4 w-4 text-amber-600" />}
                 </button>
                 <button
                   type="button"
@@ -443,9 +443,9 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
           </div>
         </div>
 
-        <div className="mt-4 space-y-2.5 border-t border-[#EEF2EA] pt-4">
+        <div className="mt-4 space-y-2.5 border-t border-[#E2E8F0] pt-4">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Описание компании в подвале</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Описание компании в подвале</label>
             <input
               type="text"
               value={footer.aboutText}
@@ -454,12 +454,12 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                 next.footer = { ...footer, aboutText: e.target.value };
                 setDraft(next);
               }}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Копирайт внизу подвала</label>
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">Копирайт внизу подвала</label>
               <input
                 type="text"
                 value={footer.copyrightText}
@@ -468,11 +468,11 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.footer = { ...footer, copyrightText: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Подпись справа внизу подвала</label>
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">Подпись справа внизу подвала</label>
               <input
                 type="text"
                 value={footer.deliveryNote}
@@ -481,7 +481,7 @@ export function AdminBlocksTab({ draft, setDraft, setStatus, onUploadImage }: Ad
                   next.footer = { ...footer, deliveryNote: e.target.value };
                   setDraft(next);
                 }}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
               />
             </div>
           </div>

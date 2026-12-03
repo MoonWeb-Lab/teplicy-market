@@ -39,18 +39,18 @@ export function PrivacyPolicyModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xl sm:rounded-3xl"
           >
-            <div className="flex shrink-0 items-center justify-between bg-[#090D16] px-6 py-4 text-white">
+            <div className="flex shrink-0 items-center justify-between bg-[#0F172A] px-6 py-4 text-white">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0D9488] text-[#A7E07B]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E7490] text-[#22D3EE]">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
                   <h2 id="privacy-modal-title" className="font-display text-lg font-bold">
                     Политика конфиденциальности и файлы cookie
                   </h2>
-                  <p className="text-xs text-[#A8B8AC]">
+                  <p className="text-xs text-[#94A3B8]">
                     В соответствии с Законом Республики Беларусь от 07.05.2021 № 99-З
                   </p>
                 </div>
@@ -59,15 +59,15 @@ export function PrivacyPolicyModal() {
                 type="button"
                 onClick={closePrivacy}
                 aria-label="Закрыть политику конфиденциальности"
-                className="cursor-pointer rounded-xl bg-white/10 p-2 text-[#DCE7DE] transition-colors hover:bg-white/20 hover:text-white"
+                className="cursor-pointer rounded-xl bg-white/10 p-2 text-[#CBD5E1] transition-colors hover:bg-white/20 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="space-y-4 overflow-y-auto overscroll-contain p-4 text-sm leading-relaxed text-[#435247] sm:p-6">
-              <div className="rounded-2xl border border-[#DCE4D5] bg-[#F1F5F9] p-4 text-xs leading-relaxed text-[#0F172A]">
-                <div className="mb-1 flex items-center gap-1.5 font-display font-bold text-[#0D9488]">
+            <div className="space-y-4 overflow-y-auto overscroll-contain p-4 text-sm leading-relaxed text-[#475569] sm:p-6">
+              <div className="rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#0F172A]">
+                <div className="mb-1 flex items-center gap-1.5 font-display font-bold text-[#0E7490]">
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>Реквизиты владельца сайта</span>
                 </div>
@@ -105,11 +105,11 @@ export function PrivacyPolicyModal() {
               </div>
             </div>
 
-            <div className="flex shrink-0 justify-end border-t border-[#E3E8DE] bg-[#F1F5F9] px-6 py-4">
+            <div className="flex shrink-0 justify-end border-t border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4">
               <button
                 type="button"
                 onClick={closePrivacy}
-                className="cursor-pointer rounded-xl bg-[#0D9488] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F766E]"
+                className="cursor-pointer rounded-xl bg-[#0E7490] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#155E75]"
               >
                 Понятно, закрыть
               </button>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, CalendarClock, ImageOff, Info, Plus, ShoppingBag, ShoppingCart } from 'lucide-react';
+import { ArrowRight, CalendarClock, ImageOff, Info, Plus, ShoppingBag, ShoppingCart, ZoomIn } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import type { ProductItem } from '../types/catalog';
 import { assetUrl } from '../utils/assetUrl';
@@ -84,7 +84,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E0E6DA] bg-white shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#B8CBB2] hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xs transition-[border-color,box-shadow] duration-200 hover:border-[#0E7490] hover:shadow-md">
       <div
         onClick={() => openDetailsModal(product, currentVariant?.id, selectedColor || undefined)}
         role="button"
@@ -95,7 +95,7 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
             openDetailsModal(product, currentVariant?.id, selectedColor || undefined);
           }
         }}
-        className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#EEF2EA]"
+        className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9]"
       >
         {product.image ? (
           <img
@@ -107,57 +107,73 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F2F5EE] px-4 text-center text-[#6C7B70]">
-            <ImageOff className="h-8 w-8 text-[#92A395]" aria-hidden="true" />
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F1F5F9] px-4 text-center text-[#64748B]">
+            <ImageOff className="h-8 w-8 text-[#94A3B8]" aria-hidden="true" />
             <span className="text-xs font-medium">Фото пока не добавлено</span>
           </div>
         )}
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {product.badge && (
-            <span className="rounded-lg bg-[#0D9488] px-2.5 py-1 text-xs font-semibold text-white shadow-xs">
-              {product.badge}
-            </span>
-          )}
-          {discount > 0 && (
-            <span className="rounded-lg bg-[#D97706] px-2.5 py-1 text-xs font-semibold text-white shadow-xs tabular-nums">
-              Выгода {discount} р.
-            </span>
-          )}
-        </div>
+        {(product.badge || discount > 0) && (
+          <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-1.5">
+            {product.badge ? (
+              <span className="rounded-full bg-[#0F172A]/90 px-3 py-1 text-[11px] font-bold text-white shadow-xs backdrop-blur-xs">
+                {product.badge}
+              </span>
+            ) : (
+              <span />
+            )}
+            {discount > 0 && (
+              <span className="rounded-full bg-[#D97706] px-3 py-1 text-[11px] font-bold text-white shadow-xs tabular-nums">
+                Выгода {discount} р.
+              </span>
+            )}
+          </div>
+        )}
+
+        <span
+          aria-hidden="true"
+          className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-white/92 px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] opacity-90 shadow-xs transition-opacity group-hover:opacity-100"
+        >
+          <ZoomIn className="h-3.5 w-3.5 text-[#0E7490]" />
+          <span>Подробнее</span>
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <h3 className="font-display text-lg font-bold leading-snug text-[#0F172A]">
+        <h3 className="font-display text-lg font-extrabold leading-snug text-[#0F172A]">
           {product.title}
         </h3>
 
-        <p className="mt-1.5 text-sm leading-relaxed text-[#435247]">{product.description}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">{product.description}</p>
 
         <button
           type="button"
           onClick={() => openDetailsModal(product, currentVariant?.id, selectedColor || undefined)}
-          className="mt-2 inline-flex w-fit cursor-pointer items-center gap-1 text-xs font-semibold text-[#0D9488] hover:underline"
+          className="mt-2.5 inline-flex w-fit cursor-pointer items-center gap-1.5 text-xs font-bold text-[#0E7490] hover:underline"
         >
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Полное описание и характеристики</span>
         </button>
 
-        <dl className="mt-3.5 divide-y divide-[#EEF2EA] border-t border-[#EEF2EA] text-xs">
+        {/* Tinted architectural spec pills */}
+        <dl className="mt-3.5 space-y-1.5 text-xs">
           {product.specs.map((spec) => (
-            <div key={spec.label} className="flex items-start justify-between gap-3 py-2">
-              <dt className="shrink-0 text-[#6C7B70]">{spec.label}:</dt>
-              <dd className="text-right font-medium text-[#0F172A]">{spec.value}</dd>
+            <div
+              key={spec.label}
+              className="flex items-start justify-between gap-3 rounded-xl border border-[#F1F5F9] bg-[#F8FAFC] px-3 py-2"
+            >
+              <dt className="shrink-0 font-medium text-[#64748B]">{spec.label}:</dt>
+              <dd className="text-right font-semibold text-[#0F172A]">{spec.value}</dd>
             </div>
           ))}
         </dl>
 
         {product.variants.length > 0 && (
-          <div className="mt-3.5">
+          <div className="mt-4">
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#435247]">{product.optionLabel}:</span>
+              <span className="font-bold text-[#334155]">{product.optionLabel}:</span>
               {currentVariant?.sublabel && (
-                <span className="font-medium text-[#0D9488] tabular-nums">
+                <span className="font-semibold text-[#0E7490] tabular-nums">
                   {currentVariant.sublabel}
                 </span>
               )}
@@ -176,10 +192,10 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
                     role="radio"
                     aria-checked={active}
                     onClick={() => setSelectedVariantId(variant.id)}
-                    className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors tabular-nums ${
+                    className={`cursor-pointer rounded-xl border px-2.5 py-1.5 text-xs font-bold transition-colors tabular-nums ${
                       active
-                        ? 'border-[#0D9488] bg-[#0D9488] text-white shadow-xs'
-                        : 'border-[#D4DDD0] bg-white text-[#435247] hover:border-[#0D9488] hover:text-[#0F172A]'
+                        ? 'border-[#0E7490] bg-[#0E7490] text-white shadow-xs'
+                        : 'border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0E7490] hover:text-[#0F172A]'
                     }`}
                   >
                     {variant.label}
@@ -191,24 +207,24 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
         )}
 
         {product.colors && product.colors.length > 0 && (
-          <div className="mt-3.5">
+          <div className="mt-4">
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#435247]">Цвет поликарбоната:</span>
-              <span className="font-medium text-[#0F172A]">{selectedColor}</span>
+              <span className="font-bold text-[#334155]">Цвет поликарбоната:</span>
+              <span className="font-semibold text-[#0F172A]">{selectedColor}</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {product.colors.map((color) => {
                 const active = color === selectedColor;
-                const swatch = COLOR_SWATCHES[color] ?? '#D1D5DB';
+                const swatch = COLOR_SWATCHES[color] ?? '#CBD5E1';
                 return (
                   <button
                     key={color}
                     type="button"
                     onClick={() => setSelectedColor(color)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors ${
                       active
-                        ? 'border-[#0D9488] bg-[#0D9488] text-white'
-                        : 'border-[#E0E6DA] bg-white text-[#435247] hover:border-[#0D9488]'
+                        ? 'border-[#0E7490] bg-[#0E7490] text-white'
+                        : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0E7490]'
                     }`}
                   >
                     <span
@@ -221,68 +237,69 @@ export function ProductCard({ product, onSelectInstallmentLocal }: ProductCardPr
                 );
               })}
             </div>
-            <p className="mt-1.5 text-[11px] text-[#6C7B70]">
+            <p className="mt-1.5 text-[11px] text-[#64748B]">
               Цветной поликарбонат под заказ от 2 дней.
             </p>
           </div>
         )}
+      </div>
 
-        <div className="mt-auto pt-5">
-          <div className="border-t border-[#EEF2EA] pt-4">
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-2xl font-extrabold text-[#0F172A] tabular-nums">
-                {currentVariant?.price} руб.
+      {/* Shaded purchase console */}
+      <div className="mt-auto border-t border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex items-baseline gap-2">
+            <span className="font-display text-2xl font-extrabold text-[#0F172A] tabular-nums">
+              {currentVariant?.price} руб.
+            </span>
+            {currentVariant?.oldPrice && currentVariant.oldPrice > currentVariant.price && (
+              <span className="text-sm text-[#64748B] line-through tabular-nums">
+                {currentVariant.oldPrice} руб.
               </span>
-              {currentVariant?.oldPrice && currentVariant.oldPrice > currentVariant.price && (
-                <span className="text-sm text-[#6C7B70] line-through tabular-nums">
-                  {currentVariant.oldPrice} руб.
-                </span>
-              )}
-            </div>
-
-            {product.installmentAvailable && currentVariant && (
-              <button
-                type="button"
-                onClick={handleJumpToInstallment}
-                className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-[#0D9488] hover:underline tabular-nums"
-              >
-                <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Рассрочка 0%: первый взнос {firstInstallmentPay} руб.</span>
-                <ArrowRight className="h-3 w-3" aria-hidden="true" />
-              </button>
             )}
           </div>
+        </div>
 
-          <div className="mt-3.5 grid gap-2 sm:grid-cols-2">
-            {inCartCount > 0 ? (
-              <button
-                type="button"
-                onClick={openCartDrawer}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0D9488] bg-[#CCFBF1] px-3 py-2.5 text-sm font-semibold text-[#0D9488] transition-colors hover:bg-[#0D9488] hover:text-white"
-              >
-                <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-                <span>В заказе ({inCartCount})</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0D9488] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#0F766E] active:scale-[0.98]"
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                <span>В заявку</span>
-              </button>
-            )}
+        {product.installmentAvailable && currentVariant && (
+          <button
+            type="button"
+            onClick={handleJumpToInstallment}
+            className="mt-1 inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#0E7490] hover:underline tabular-nums"
+          >
+            <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Рассрочка 0%: первый взнос {firstInstallmentPay} руб.</span>
+            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+          </button>
+        )}
 
+        <div className="mt-3.5 grid gap-2 sm:grid-cols-2">
+          {inCartCount > 0 ? (
             <button
               type="button"
-              onClick={() => handleOrder(false)}
-              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-2.5 text-sm font-semibold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#B45309] active:scale-[0.98]"
+              onClick={openCartDrawer}
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0E7490] bg-[#ECFEFF] px-3 py-2.5 text-sm font-bold text-[#0E7490] transition-colors hover:bg-[#0E7490] hover:text-white"
             >
-              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-              <span>Быстрый заказ</span>
+              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+              <span>В заказе ({inCartCount})</span>
             </button>
-          </div>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0E7490] px-3 py-2.5 text-sm font-bold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#155E75] active:scale-[0.98]"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>В заявку</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => handleOrder(false)}
+            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-2.5 text-sm font-bold text-white shadow-xs transition-[background-color,transform] duration-150 hover:bg-[#B45309] active:scale-[0.98]"
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <span>Быстрый заказ</span>
+          </button>
         </div>
       </div>
     </article>

@@ -94,25 +94,25 @@ export function AdminPage() {
     return (
       <>
         <SeoHead
-          title="Панель управления — Теплицы-маркет"
+          title="Панель управления | Теплицы-маркет"
           description="Закрытый раздел управления сайтом."
           canonicalPath="/admin"
         />
         <section className="py-10 sm:py-16">
           <div className="mx-auto max-w-md px-4">
-            <div className="rounded-2xl border border-[#DCE4D5] bg-white p-5 shadow-sm sm:rounded-3xl sm:p-7">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#CCFBF1] text-[#0D9488]">
+            <div className="rounded-2xl border border-[#CBD5E1] bg-white p-5 shadow-sm sm:rounded-3xl sm:p-7">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFEFF] text-[#0E7490]">
                 <Lock className="h-5 w-5" aria-hidden="true" />
               </div>
               <h1 className="font-display mt-4 text-2xl font-extrabold text-[#0F172A]">
                 Панель управления сайтом
               </h1>
-              <p className="mt-1.5 text-sm text-[#435247]">
+              <p className="mt-1.5 text-sm text-[#475569]">
                 Введите пароль владельца для редактирования товаров, текстов, контактов и SEO.
               </p>
               <form onSubmit={(e) => void handleUnlock(e)} className="mt-5 space-y-3">
                 <div>
-                  <label htmlFor="admin-pin" className="mb-1 block text-xs font-semibold text-[#435247]">
+                  <label htmlFor="admin-pin" className="mb-1 block text-xs font-semibold text-[#475569]">
                     Пароль доступа
                   </label>
                   <input
@@ -125,14 +125,14 @@ export function AdminPage() {
                       if (authError) setAuthError('');
                     }}
                     placeholder="Введите пароль"
-                    className="w-full rounded-xl border border-[#D4DDD0] px-3.5 py-2.5 text-base focus:border-[#0D9488] sm:text-sm"
+                    className="w-full rounded-xl border border-[#CBD5E1] px-3.5 py-2.5 text-base focus:border-[#0E7490] sm:text-sm"
                   />
                 </div>
                 {authError && <p className="text-xs text-red-600">{authError}</p>}
                 <button
                   type="submit"
                   disabled={checkingPin}
-                  className="w-full cursor-pointer rounded-xl bg-[#0D9488] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60"
+                  className="w-full cursor-pointer rounded-xl bg-[#0E7490] px-4 py-3 text-sm font-semibold text-white hover:bg-[#155E75] disabled:opacity-60"
                 >
                   {checkingPin ? 'Проверка...' : 'Войти'}
                 </button>
@@ -147,13 +147,13 @@ export function AdminPage() {
   return (
     <>
       <SeoHead
-        title="Управление сайтом — Теплицы-маркет"
+        title="Управление сайтом | Теплицы-маркет"
         description="Редактор каталога, блоков главной, контактов и SEO."
         canonicalPath="/admin"
       />
       <section className="py-5 pb-24 sm:py-10 md:pb-12">
         <div className="mx-auto max-w-6xl px-3.5 sm:px-6">
-          <div className="rounded-2xl border border-[#DCE4D5] bg-white p-3.5 shadow-sm sm:p-4 lg:sticky lg:top-[98px] lg:z-30">
+          <div className="rounded-2xl border border-[#CBD5E1] bg-white p-3.5 shadow-sm sm:p-4 lg:sticky lg:top-[132px] lg:z-30">
             <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
               <div>
                 <h1 className="font-display text-lg font-extrabold text-[#0F172A] sm:text-xl">
@@ -165,7 +165,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={handleDownloadJson}
-                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F3F6EF]"
+                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
                 >
                   <Download className="h-4 w-4" />
                   <span>JSON</span>
@@ -173,7 +173,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => void resetLocalCatalog()}
-                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-white px-3 py-2 text-xs font-semibold text-[#435247] hover:bg-[#F3F6EF]"
+                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F1F5F9]"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>Сброс</span>
@@ -182,7 +182,7 @@ export function AdminPage() {
                   type="button"
                   onClick={handleSaveAll}
                   disabled={saving}
-                  className="hidden min-h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60 md:inline-flex"
+                  className="hidden min-h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-[#0E7490] px-4 py-2 text-xs font-semibold text-white hover:bg-[#155E75] disabled:opacity-60 md:inline-flex"
                 >
                   <Save className="h-4 w-4" />
                   <span>{saving ? 'Сохранение...' : 'Сохранить все'}</span>
@@ -190,7 +190,7 @@ export function AdminPage() {
               </div>
             </div>
 
-            <div className="mt-3 flex gap-1.5 overflow-x-auto border-t border-[#EEF2EA] pt-2.5">
+            <div className="mt-3 flex gap-1.5 overflow-x-auto border-t border-[#E2E8F0] pt-2.5">
               {MAIN_TABS.map((tab) => {
                 const Icon = tab.icon;
                 const active = activeMainTab === tab.id;
@@ -201,8 +201,8 @@ export function AdminPage() {
                     onClick={() => setActiveMainTab(tab.id)}
                     className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
                       active
-                        ? 'bg-[#0D9488] text-white'
-                        : 'bg-[#F3F6EF] text-[#435247] hover:bg-[#E5ECE0] hover:text-[#0F172A]'
+                        ? 'bg-[#0E7490] text-white'
+                        : 'bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -214,7 +214,7 @@ export function AdminPage() {
           </div>
 
           {statusMessage && (
-            <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#B8D8B0] bg-[#CCFBF1] px-4 py-3 text-xs font-medium text-[#0D9488] sm:mt-4 sm:text-sm">
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#A5F3FC] bg-[#ECFEFF] px-4 py-3 text-xs font-medium text-[#0E7490] sm:mt-4 sm:text-sm">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               <span>{statusMessage}</span>
             </div>
@@ -253,11 +253,11 @@ export function AdminPage() {
           )}
         </div>
 
-        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[#DCE4D5] bg-white px-3.5 py-2.5 shadow-lg md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[#CBD5E1] bg-white px-3.5 py-2.5 shadow-lg md:hidden">
           <button
             type="button"
             onClick={handleDownloadJson}
-            className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] px-3 py-2 text-xs font-bold text-[#0F172A]"
+            className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-xs font-bold text-[#0F172A]"
           >
             <Download className="h-4 w-4" />
             <span>JSON</span>
@@ -266,7 +266,7 @@ export function AdminPage() {
             type="button"
             onClick={handleSaveAll}
             disabled={saving}
-            className="inline-flex min-h-11 flex-[2] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0D9488] px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
+            className="inline-flex min-h-11 flex-[2] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0E7490] px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             <span>{saving ? 'Сохраняем...' : 'Сохранить все'}</span>

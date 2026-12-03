@@ -17,18 +17,18 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-[#0D9488]" />
+          <Mail className="h-4 w-4 text-[#0E7490]" />
           <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Прием заявок на почту (send.php)
           </h2>
         </div>
-        <p className="mt-1 text-xs text-[#6C7B70]">
+        <p className="mt-1 text-xs text-[#64748B]">
           Все заказы и обратные звонки с форм на сайте автоматически отправляются на этот email через `send.php`.
         </p>
         <div className="mt-3 max-w-md">
-          <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+          <label className="mb-1 block text-xs font-semibold text-[#64748B]">
             Email получателя заявок
           </label>
           <input
@@ -39,14 +39,14 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
               next.leadSettings = { email: e.target.value };
               setDraft(next);
             }}
-            className="w-full rounded-xl border border-[#D4DDD0] px-3.5 py-2.5 text-base font-medium sm:text-sm"
+            className="w-full rounded-xl border border-[#CBD5E1] px-3.5 py-2.5 text-base font-medium sm:text-sm"
           />
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Phone className="h-4 w-4 text-[#0D9488]" />
+          <Phone className="h-4 w-4 text-[#0E7490]" />
           <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Телефоны и адрес самовывоза
           </h2>
@@ -54,7 +54,7 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[0, 1, 2, 3].map((idx) => (
             <div key={idx}>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">
                 Телефон {idx + 1}
               </label>
               <input
@@ -66,7 +66,7 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
                   );
                   updateCompany({ phones: nextPhones.filter((p, i) => i === 0 || p.trim() !== '') });
                 }}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base tabular-nums sm:text-sm"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base tabular-nums sm:text-sm"
               />
             </div>
           ))}
@@ -74,115 +74,115 @@ export function AdminContactsTab({ draft, setDraft }: AdminContactsTabProps) {
 
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Режим работы</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Режим работы</label>
             <input
               type="text"
               value={company.workingHours}
               onChange={(e) => updateCompany({ workingHours: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Адрес самовывоза</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Адрес самовывоза</label>
             <input
               type="text"
               value={company.address}
               onChange={(e) => updateCompany({ address: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-[#0D9488]" />
+          <MessageCircle className="h-4 w-4 text-[#0E7490]" />
           <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Мессенджеры и соцсети
           </h2>
         </div>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Номер Viber</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Номер Viber</label>
             <input
               type="text"
               value={company.viberPhone}
               onChange={(e) => updateCompany({ viberPhone: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base tabular-nums sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base tabular-nums sm:text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Ссылка Viber</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Ссылка Viber</label>
             <input
               type="text"
               value={company.viberUrl}
               onChange={(e) => updateCompany({ viberUrl: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Instagram</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Instagram</label>
             <input
               type="url"
               value={company.instagramUrl}
               onChange={(e) => updateCompany({ instagramUrl: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">TikTok</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">TikTok</label>
             <input
               type="url"
               value={company.tiktokUrl}
               onChange={(e) => updateCompany({ tiktokUrl: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
             />
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-[#0D9488]" />
+          <Building2 className="h-4 w-4 text-[#0E7490]" />
           <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Юридические реквизиты
           </h2>
         </div>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">УНП</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">УНП</label>
             <input
               type="text"
               value={company.unp}
               onChange={(e) => updateCompany({ unp: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base tabular-nums sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base tabular-nums sm:text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Расчетный счет (IBAN)</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Расчетный счет (IBAN)</label>
             <input
               type="text"
               value={company.iban}
               onChange={(e) => updateCompany({ iban: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">Банк</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">Банк</label>
             <input
               type="text"
               value={company.bankName}
               onChange={(e) => updateCompany({ bankName: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">БИК (BIC)</label>
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">БИК (BIC)</label>
             <input
               type="text"
               value={company.bic}
               onChange={(e) => updateCompany({ bic: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
         </div>

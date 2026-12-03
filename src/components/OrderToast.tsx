@@ -17,9 +17,9 @@ export function OrderToast() {
           transition={SPRING_SNAPPY}
           className="fixed bottom-4 left-4 right-4 z-40 sm:left-6 sm:right-auto sm:max-w-md"
         >
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#2D4435] bg-[#090D16] px-4 py-3 text-white shadow-xl">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#334155] bg-[#0F172A] px-4 py-3 text-white shadow-xl">
             <div className="flex min-w-0 items-center gap-2.5">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#A7E07B]" aria-hidden="true" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
               <span className="truncate text-xs font-medium sm:text-sm">{toastText}</span>
             </div>
 
@@ -30,7 +30,7 @@ export function OrderToast() {
                   dismissToast();
                   openCartDrawer();
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B45309]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#B45309]"
               >
                 <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Заказ ({cartCount})</span>
@@ -39,7 +39,7 @@ export function OrderToast() {
                 type="button"
                 onClick={dismissToast}
                 aria-label="Скрыть уведомление"
-                className="cursor-pointer rounded-lg p-1 text-[#A8B8AC] hover:text-white"
+                className="cursor-pointer rounded-lg p-1 text-[#94A3B8] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>

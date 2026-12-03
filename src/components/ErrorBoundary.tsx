@@ -22,17 +22,17 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F1F5F9] px-4 text-center">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 text-center">
           <h1 className="font-display text-2xl font-bold text-[#0F172A]">
             Не удалось отобразить страницу
           </h1>
-          <p className="mt-2 text-sm text-[#435247]">
+          <p className="mt-2 text-sm text-[#475569]">
             Обновите страницу или свяжитесь с нами по телефону +375 (29) 160-68-46.
           </p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-5 cursor-pointer rounded-xl bg-[#0D9488] px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 cursor-pointer rounded-xl bg-[#0E7490] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#155E75]"
           >
             Обновить страницу
           </button>

@@ -4,7 +4,8 @@ import type { CatalogData, OrderCartItem, OrderDraft, ProductItem } from '../typ
 import { verifyAdminPin } from '../utils/adminAuth';
 import { assetUrl } from '../utils/assetUrl';
 
-const STORAGE_KEY = 'teplicy_market_catalog_v1';
+const STORAGE_KEY = 'teplicy_market_catalog_v2';
+const LEGACY_STORAGE_KEY = 'teplicy_market_catalog_v1';
 const CART_KEY = 'teplicy_market_cart_v1';
 
 export interface DetailsSelection {
@@ -124,6 +125,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
       const localDraft = localStorage.getItem(STORAGE_KEY);
       if (localDraft) {
         const parsed = JSON.parse(localDraft) as Partial<CatalogData>;
@@ -149,7 +151,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
         // Fallback to static catalog.json
       }
 
-      const res = await fetch(assetUrl('/data/catalog.json'), { cache: 'no-store' });
+      const res = await fetch(assetUrl('/data/catalog.json?v=20261203-v2'), { cache: 'no-store' });
       if (!res.ok) throw new Error('Не удалось загрузить каталог');
       const data = (await res.json()) as Partial<CatalogData>;
       setCatalog(mergeCatalogWithDefaults(data));

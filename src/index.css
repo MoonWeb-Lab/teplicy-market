@@ -2,16 +2,16 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Golos Text", "Inter", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
 
-  --color-brand-primary: #0D9488;
-  --color-brand-primary-hover: #0F766E;
-  --color-brand-accent: #22C55E;
-  --color-brand-tint: #CCFBF1;
+  --color-brand-primary: #0E7490;
+  --color-brand-primary-hover: #155E75;
+  --color-brand-accent: #22D3EE;
+  --color-brand-tint: #ECFEFF;
   --color-brand-cta: #D97706;
   --color-brand-cta-hover: #B45309;
-  --color-surface-canvas: #F1F5F9;
-  --color-surface-muted: #E2E8F0;
+  --color-surface-canvas: #F8FAFC;
+  --color-surface-muted: #F1F5F9;
   --color-surface-card: #FFFFFF;
   --color-ink-primary: #0F172A;
   --color-ink-secondary: #475569;
@@ -66,6 +66,8 @@
   [role="button"] *,
   [role="radio"],
   [role="radio"] *,
+  [role="tab"],
+  [role="tab"] *,
   input[type="checkbox"],
   input[type="radio"] {
     cursor: pointer;
@@ -83,7 +85,7 @@
   textarea,
   [contenteditable="true"] {
     cursor: text !important;
-    caret-color: #1F6E3D !important;
+    caret-color: #0E7490 !important;
     user-select: text !important;
     -webkit-user-select: text !important;
   }
@@ -93,7 +95,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1F6E3D;
+    outline: 2px solid #0E7490;
     outline-offset: 2px;
   }
 }

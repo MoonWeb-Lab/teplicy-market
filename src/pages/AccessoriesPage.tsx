@@ -18,29 +18,29 @@ export function AccessoriesPage() {
   return (
     <>
       <SeoHead
-        title="Комплектующие для поликарбоната и теплиц — Теплицы-маркет"
+        title="Комплектующие для поликарбоната и теплиц | Теплицы-маркет"
         description="Алюминиевые и пластиковые профили, герметизирующая и перфорированная ленты, термошайбы, стяжная лента, саморезы и уплотнители с доставкой по Беларуси."
         canonicalPath="/komplektuyushchie"
       />
 
-      <section className="border-b border-[#E3E8DE] bg-white py-6 sm:py-12">
+      <section className="border-b border-[#1E293B] bg-[#0F172A] py-7 text-white sm:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6C7B70]">
-            <Link to="/" className="hover:text-[#0D9488]">Главная</Link>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
+            <Link to="/" className="hover:text-[#22D3EE]">Главная</Link>
             <span>/</span>
-            <span className="font-medium text-[#0F172A]">Комплектующие</span>
+            <span className="font-semibold text-white">Комплектующие</span>
           </div>
 
-          <h1 className="font-display mt-3 text-2xl font-extrabold text-[#0F172A] sm:mt-4 sm:text-4xl">
+          <h1 className="font-display mt-3 text-2xl font-extrabold text-white sm:mt-4 sm:text-4xl">
             Комплектующие для монтажа поликарбоната
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#435247] sm:mt-2.5 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#CBD5E1] sm:mt-2.5 sm:text-base">
             Профили, защитные ленты, термошайбы и стяжки для правильной установки листов толщиной 4, 6, 8 и 10 мм. Добавляйте нужные детали прямо в общий заказ.
           </p>
         </div>
       </section>
 
-      <section className="py-6 sm:py-12">
+      <section className="bg-[#F8FAFC] py-7 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {accessories.map((item) => {
@@ -50,9 +50,9 @@ export function AccessoriesPage() {
               return (
                 <article
                   key={item.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E0E6DA] bg-white shadow-2xs transition-[border-color,box-shadow] duration-200 hover:border-[#B8CBB2] hover:shadow-md"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xs transition-[border-color,box-shadow] duration-200 hover:border-[#0E7490] hover:shadow-md"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#F3F6EF]">
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9]">
                     <img
                       src={assetUrl(item.image)}
                       alt={item.title}
@@ -63,12 +63,12 @@ export function AccessoriesPage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <h2 className="font-display text-base font-bold text-[#0F172A]">{item.title}</h2>
-                    <p className="mt-1.5 text-sm text-[#435247]">{item.note}</p>
+                    <h2 className="font-display text-base font-extrabold text-[#0F172A]">{item.title}</h2>
+                    <p className="mt-1.5 text-sm text-[#475569]">{item.note}</p>
 
-                    <div className="mt-auto border-t border-[#EEF2EA] pt-4">
+                    <div className="mt-auto border-t border-[#F1F5F9] pt-4">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="font-display text-lg font-extrabold text-[#0D9488] tabular-nums">
+                        <span className="font-display text-lg font-extrabold text-[#0E7490] tabular-nums">
                           {item.price ? `${item.price} руб.` : 'Цена по запросу'}
                         </span>
                       </div>
@@ -78,7 +78,7 @@ export function AccessoriesPage() {
                           <button
                             type="button"
                             onClick={openCartDrawer}
-                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0D9488] bg-[#CCFBF1] px-3 py-2 text-xs font-semibold text-[#0D9488]"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0E7490] bg-[#ECFEFF] px-3 py-2 text-xs font-bold text-[#0E7490]"
                           >
                             <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>В заказе ({inCartCount})</span>
@@ -95,7 +95,7 @@ export function AccessoriesPage() {
                                 image: item.image,
                               })
                             }
-                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0D9488] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0E7490] px-3 py-2 text-xs font-bold text-white hover:bg-[#155E75]"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>В заявку</span>
@@ -112,7 +112,7 @@ export function AccessoriesPage() {
                               isInstallment: false,
                             })
                           }
-                          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-2 text-xs font-semibold text-white hover:bg-[#B45309]"
+                          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-2 text-xs font-bold text-white hover:bg-[#B45309]"
                         >
                           <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Уточнить</span>

@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import { useCatalog } from '../context/CatalogContext';
 import { SPRING_SNAPPY } from '../lib/motion';
 
 const FAQ_ITEMS = [
   {
-    q: 'Какой каркас выбрать под наши зимы — 20x20 или 40x20 мм?',
-    a: 'Если теплица стоит в тихом дворе и зимой есть кому скинуть снег, достаточно трубы 20x20 мм. Для открытых участков на ветру и запаса прочности без постоянного присмотра лучше брать профиль 40x20 мм с частым шагом дуг 0,67 м.',
+    q: 'Какой каркас выбрать под наши зимы: 20x20 или 40x20 мм?',
+    a: 'Если теплица стоит в закрытом от ветра дворе и зимой есть возможность счищать снег, достаточно трубы 20x20 мм. Для открытых участков и запаса прочности без постоянного присмотра лучше брать профиль 40x20 мм с частым шагом дуг 0,67 м.',
   },
   {
     q: 'Как оформить рассрочку 0% на 3 месяца без банка?',
-    a: 'Никаких справок и визитов в банк: договор заполняется при передаче товара на участке. Половину цены отдаете после доставки на адрес, вторую часть делите на два равных платежа по 25% через 30 и 60 дней. Переплата ровно 0 рублей.',
+    a: 'Справки о доходах и визит в банк не требуются: договор заполняется при передаче товара на участке. Половину цены отдаете после доставки на адрес, вторую часть делите на два равных платежа по 25% через 30 и 60 дней. Переплата ровно 0 рублей.',
   },
   {
     q: 'Какой поликарбонат идет в комплекте к теплицам?',
@@ -18,74 +19,105 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Что уже включено в комплект при заказе теплицы?',
-    a: 'Цельные оцинкованные дуги, продольные стяжки, два готовых торца с дверьми и двумя форточками, листы поликарбоната и весь болтовой/кровельный крепеж с инструкцией.',
+    a: 'Цельные оцинкованные дуги, продольные стяжки, два готовых торца с дверьми и двумя форточками, листы поликарбоната и весь болтовой и кровельный крепеж с инструкцией.',
   },
   {
     q: 'В какие области и как быстро вы привозите заказы?',
-    a: 'Доставляем собственными машинами по Могилевской, Минской, Гомельской и Витебской областям. По Могилеву и району привозим за 1–2 дня, в остальные города выезжаем несколько раз в неделю по маршруту.',
+    a: 'Доставляем собственными машинами по Могилевской, Минской, Гомельской и Витебской областям. По Могилеву и району привозим за 1 или 2 дня, в остальные города выезжаем несколько раз в неделю по маршруту.',
   },
 ];
 
 export function FaqSection() {
+  const { catalog } = useCatalog();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduceMotion = useReducedMotion();
 
-  return (
-    <section id="faq" className="scroll-mt-24 py-8 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="text-center">
-          <h2 className="font-display text-2xl font-extrabold text-[#0F172A] sm:text-4xl">
-            Вопросы перед заказом
-          </h2>
-          <p className="mt-2 text-sm text-[#475569] sm:mt-2.5 sm:text-base">
-            Основные нюансы по прочности дуг, рассрочке 0% и доставке в 4 области.
-          </p>
-        </div>
+  const phonePrimary = catalog?.company.phones[0] ?? '+375 (29) 160-68-46';
+  const viberHref = catalog?.company.viberUrl ?? 'viber://chat?number=%2B375259057218';
 
-        <div className="mt-5 space-y-2.5 sm:mt-8 sm:space-y-3">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={item.q}
-                className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
-                  isOpen ? 'border-[#0D9488]' : 'border-[#CBD5E1]'
-                }`}
+  return (
+    <section id="faq" className="scroll-mt-24 bg-[#F8FAFC] py-10 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left sticky intro & direct support card */}
+          <div className="lg:sticky lg:top-32 lg:col-span-4">
+            <span className="inline-block rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0E7490]">
+              Частые вопросы
+            </span>
+            <h2 className="font-display mt-3 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
+              Вопросы перед заказом
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+              Ответы по прочности дуг, условиям рассрочки 0% и доставке по 4 областям.
+            </p>
+
+            <div className="mt-5 rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs">
+              <p className="text-xs font-semibold text-[#64748B]">Нужен точный совет по выбору?</p>
+              <a
+                href={`tel:${phonePrimary.replace(/[^+\d]/g, '')}`}
+                className="font-display mt-1 inline-flex items-center gap-2 text-base font-extrabold text-[#0F172A] tabular-nums hover:text-[#0E7490]"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                <Phone className="h-4 w-4 text-[#0E7490]" aria-hidden="true" />
+                <span>{phonePrimary}</span>
+              </a>
+              <div className="mt-3">
+                <a
+                  href={viberHref}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#7360F2] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#5E4BD8]"
                 >
-                  <span className="font-display text-sm font-bold text-[#0F172A] sm:text-base">
-                    {item.q}
-                  </span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#64748B] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#0D9488]' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      animate={reduceMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
-                      exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={SPRING_SNAPPY}
-                      className="overflow-hidden"
-                    >
-                      <div className="border-t border-[#E2E8F0] px-5 py-3.5 text-sm leading-relaxed text-[#475569]">
-                        {item.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Задать вопрос в Viber</span>
+                </a>
               </div>
-            );
-          })}
+            </div>
+          </div>
+
+          {/* Right accordion list */}
+          <div className="space-y-3 lg:col-span-8">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div
+                  key={item.q}
+                  className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
+                    isOpen ? 'border-[#0E7490] shadow-xs' : 'border-[#E2E8F0]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <span className="font-display text-sm font-bold text-[#0F172A] sm:text-base">
+                      {item.q}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-[#64748B] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#0E7490]' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        animate={reduceMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                        exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={SPRING_SNAPPY}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t border-[#F1F5F9] px-5 py-3.5 text-sm leading-relaxed text-[#475569]">
+                          {item.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

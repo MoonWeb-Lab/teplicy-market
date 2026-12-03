@@ -65,9 +65,18 @@ test.describe('Теплицы-маркет E2E verification', () => {
     expect(h1Styles.caretColor).toBe('rgba(0, 0, 0, 0)');
     expect(h1Styles.userSelect).toBe('none');
 
-    // Verify Viber link uses URL-encoded %2B and +375259057218
+    // Verify Viber link uses URL-encoded %2B and +375259057218, and TikTok matches @tepliza123
     const viberHref = await page.locator('footer a[href^="viber://"]').getAttribute('href');
     expect(viberHref).toBe('viber://chat?number=%2B375259057218');
+    const tiktokHref = await page.locator('footer a[href*="tiktok.com"]').getAttribute('href');
+    expect(tiktokHref).toBe('https://www.tiktok.com/@tepliza123?_r=1');
+
+    // Verify new cache-busted Tsarskaya and Fermer photos render cleanly
+    const tsarskayaImg = page.locator('article', { hasText: 'Теплица «ЦАРСКАЯ»' }).locator('img');
+    await expect(tsarskayaImg).toBeVisible();
+    expect(await tsarskayaImg.getAttribute('src')).toContain('tsarskaya-35m-new.jpg');
+    const fermerImg = page.locator('article', { hasText: 'Теплица «ДАЧНАЯ ФЕРМЕР»' }).locator('img');
+    expect(await fermerImg.getAttribute('src')).toContain('fermer-4m-new.jpg');
 
     // Verify Catalog and Contacts buttons exist in header
     await expect(page.locator('header').getByRole('button', { name: 'Каталог' }).first()).toBeVisible();
@@ -169,6 +178,9 @@ test.describe('Теплицы-маркет E2E verification', () => {
       .getAttribute('src');
     expect(frame20Src).toContain('tm-fr-20x20.jpg');
 
+    expect(
+      await page.locator('article', { hasText: 'Каркас «ЦАРСКАЯ»' }).locator('img').getAttribute('src')
+    ).toContain('fr-tsarskaya-35m-new.jpg');
     expect(
       await page.locator('article', { hasText: 'Дуга цельногнутая 20x20 мм' }).locator('img').getAttribute('src')
     ).toContain('duga-20x20.jpg');

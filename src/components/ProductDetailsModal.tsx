@@ -76,20 +76,20 @@ export function ProductDetailsModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={SPRING_SNAPPY}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#DCE4D5] bg-white shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-2xl sm:rounded-3xl"
           >
             <button
               type="button"
               onClick={closeDetailsModal}
               aria-label="Закрыть карточку товара"
-              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#0F172A] shadow-sm transition-colors hover:bg-[#EFF2EB] sm:right-4 sm:top-4"
+              className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#0F172A] shadow-sm transition-colors hover:bg-[#F1F5F9] sm:right-4 sm:top-4"
             >
               <X className="h-5 w-5" />
             </button>
 
             <div className="overflow-y-auto overscroll-contain">
               {product.image ? (
-                <div className="aspect-[16/9] w-full overflow-hidden bg-[#EEF2EA]">
+                <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9]">
                   <img
                     src={assetUrl(product.image)}
                     alt={product.title}
@@ -97,8 +97,8 @@ export function ProductDetailsModal() {
                   />
                 </div>
               ) : (
-                <div className="flex h-36 w-full flex-col items-center justify-center gap-1.5 bg-[#F2F5EE] text-[#6C7B70]">
-                  <ImageOff className="h-7 w-7 text-[#92A395]" aria-hidden="true" />
+                <div className="flex h-36 w-full flex-col items-center justify-center gap-1.5 bg-[#F1F5F9] text-[#64748B]">
+                  <ImageOff className="h-7 w-7 text-[#94A3B8]" aria-hidden="true" />
                   <span className="text-xs font-medium">Фото пока не добавлено</span>
                 </div>
               )}
@@ -106,14 +106,14 @@ export function ProductDetailsModal() {
               <div className="space-y-5 p-6">
                 <div>
                   {product.badge && (
-                    <span className="inline-block rounded-lg bg-[#CCFBF1] px-2.5 py-0.5 text-xs font-semibold text-[#0D9488]">
+                    <span className="inline-block rounded-full border border-[#A5F3FC] bg-[#ECFEFF] px-3 py-0.5 text-xs font-bold text-[#0E7490]">
                       {product.badge}
                     </span>
                   )}
                   <h2 id="product-details-title" className="font-display mt-2 text-2xl font-extrabold text-[#0F172A]">
                     {product.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#435247]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                     {product.fullDescription || product.description}
                   </p>
                 </div>
@@ -122,13 +122,13 @@ export function ProductDetailsModal() {
                   <h3 className="font-display text-sm font-bold text-[#0F172A]">
                     Технические характеристики
                   </h3>
-                  <dl className="mt-2 divide-y divide-[#EEF2EA] border-y border-[#EEF2EA] text-sm">
+                  <dl className="mt-2 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0] text-sm">
                     {product.specs.map((spec) => (
                       <div
                         key={spec.label}
                         className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4"
                       >
-                        <dt className="text-[#6C7B70]">{spec.label}</dt>
+                        <dt className="text-[#64748B]">{spec.label}</dt>
                         <dd className="font-medium text-[#0F172A] sm:text-right">{spec.value}</dd>
                       </div>
                     ))}
@@ -142,7 +142,7 @@ export function ProductDetailsModal() {
                         Выберите {product.optionLabel.toLowerCase()}:
                       </span>
                       {currentVariant?.sublabel && (
-                        <span className="text-xs font-semibold text-[#0D9488] tabular-nums">
+                        <span className="text-xs font-semibold text-[#0E7490] tabular-nums">
                           {currentVariant.sublabel}
                         </span>
                       )}
@@ -163,8 +163,8 @@ export function ProductDetailsModal() {
                             onClick={() => setSelectedVariantId(v.id)}
                             className={`flex cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-colors ${
                               active
-                                ? 'border-[#0D9488] bg-[#0D9488] text-white shadow-xs'
-                                : 'border-[#DCE4D5] bg-white text-[#0F172A] hover:border-[#0D9488]'
+                                ? 'border-[#0E7490] bg-[#0E7490] text-white shadow-xs'
+                                : 'border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#0E7490]'
                             }`}
                           >
                             <span className="font-medium">
@@ -173,7 +173,7 @@ export function ProductDetailsModal() {
                             </span>
                             <span
                               className={`font-display font-bold tabular-nums ${
-                                active ? 'text-white' : 'text-[#0D9488]'
+                                active ? 'text-white' : 'text-[#0E7490]'
                               }`}
                             >
                               {v.price} руб.
@@ -189,12 +189,12 @@ export function ProductDetailsModal() {
                   <div>
                     <div className="mb-2 flex items-center justify-between text-sm">
                       <span className="font-display font-bold text-[#0F172A]">Цвет поликарбоната:</span>
-                      <span className="text-xs font-medium text-[#435247]">{selectedColor}</span>
+                      <span className="text-xs font-medium text-[#475569]">{selectedColor}</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {product.colors.map((color) => {
                         const active = color === selectedColor;
-                        const swatch = COLOR_SWATCHES[color] ?? '#D1D5DB';
+                        const swatch = COLOR_SWATCHES[color] ?? '#CBD5E1';
                         return (
                           <button
                             key={color}
@@ -202,8 +202,8 @@ export function ProductDetailsModal() {
                             onClick={() => setSelectedColor(color)}
                             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                               active
-                                ? 'border-[#0D9488] bg-[#0D9488] text-white'
-                                : 'border-[#E0E6DA] bg-white text-[#435247] hover:border-[#0D9488]'
+                                ? 'border-[#0E7490] bg-[#0E7490] text-white'
+                                : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0E7490]'
                             }`}
                           >
                             <span
@@ -216,27 +216,27 @@ export function ProductDetailsModal() {
                         );
                       })}
                     </div>
-                    <p className="mt-1.5 text-xs text-[#6C7B70]">
+                    <p className="mt-1.5 text-xs text-[#64748B]">
                       Цветной поликарбонат под заказ от 2 дней.
                     </p>
                   </div>
                 )}
 
                 {currentVariant && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF2EA] pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
                     <div>
                       <div className="flex items-baseline gap-2">
                         <span className="font-display text-2xl font-extrabold text-[#0F172A] tabular-nums">
                           {currentVariant.price} руб.
                         </span>
                         {discount > 0 && currentVariant.oldPrice && (
-                          <span className="text-sm text-[#6C7B70] line-through tabular-nums">
+                          <span className="text-sm text-[#64748B] line-through tabular-nums">
                             {currentVariant.oldPrice} руб.
                           </span>
                         )}
                       </div>
                       {product.installmentAvailable && (
-                        <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-[#0D9488] tabular-nums">
+                        <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-[#0E7490] tabular-nums">
                           <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
                           Рассрочка 0%: первый взнос {firstInstallment} руб.
                         </p>
@@ -254,7 +254,7 @@ export function ProductDetailsModal() {
                           closeDetailsModal();
                           openCartDrawer();
                         }}
-                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#0D9488] bg-[#CCFBF1] px-4 py-3 text-sm font-semibold text-[#0D9488] hover:bg-[#0D9488] hover:text-white"
+                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#0E7490] bg-[#ECFEFF] px-4 py-3 text-sm font-bold text-[#0E7490] hover:bg-[#0E7490] hover:text-white"
                       >
                         <ShoppingCart className="h-4 w-4" aria-hidden="true" />
                         <span>В заказе ({inCartCount}) · Открыть</span>
@@ -272,7 +272,7 @@ export function ProductDetailsModal() {
                             image: product.image,
                           });
                         }}
-                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0D9488] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0F766E]"
+                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0E7490] px-4 py-3 text-sm font-bold text-white hover:bg-[#155E75]"
                       >
                         <Plus className="h-4 w-4" aria-hidden="true" />
                         <span>Добавить в заказ</span>
@@ -293,7 +293,7 @@ export function ProductDetailsModal() {
                           isInstallment: false,
                         });
                       }}
-                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D97706] px-4 py-3 text-sm font-semibold text-white hover:bg-[#B45309]"
+                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#D97706] px-4 py-3 text-sm font-bold text-white hover:bg-[#B45309]"
                     >
                       <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                       <span>Быстрый заказ</span>
@@ -301,8 +301,8 @@ export function ProductDetailsModal() {
                   )}
                 </div>
 
-                <p className="flex items-center gap-1.5 text-xs text-[#6C7B70]">
-                  <Check className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
+                <p className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                  <Check className="h-3.5 w-3.5 text-[#0E7490]" aria-hidden="true" />
                   Оплата после доставки на адрес и проверки товара на участке.
                 </p>
               </div>

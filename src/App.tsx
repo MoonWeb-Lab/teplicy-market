@@ -11,6 +11,7 @@ import { OrderDrawer } from './components/OrderDrawer';
 import { OrderToast } from './components/OrderToast';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { ProductDetailsModal } from './components/ProductDetailsModal';
+import { ScrollProgress } from './components/ScrollProgress';
 import { HomePage } from './pages/HomePage';
 
 const CategoryPage = lazy(() =>
@@ -50,7 +51,7 @@ function AnimatedRoutes() {
       key={location.pathname}
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.14, ease: 'easeOut' }}
+      transition={{ duration: 0.16, ease: 'easeOut' }}
     >
       <Routes location={location}>
         <Route path="/" element={<HomePage />} />
@@ -97,12 +98,13 @@ export function App() {
         <CatalogProvider>
           <BrowserRouter basename={import.meta.env.BASE_URL}>
             <ScrollManager />
-            <div className="flex min-h-screen flex-col">
+            <ScrollProgress />
+            <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
               <Header />
               <main className="flex-1">
                 <Suspense
                   fallback={
-                    <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#6C7B70]">
+                    <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-[#64748B]">
                       Загрузка раздела...
                     </div>
                   }

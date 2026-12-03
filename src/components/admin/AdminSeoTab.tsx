@@ -34,9 +34,9 @@ export function AdminSeoTab({ draft, setDraft, setStatus, onUploadImage }: Admin
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
         <div className="flex items-center gap-2">
-          <Globe className="h-4 w-4 text-[#0D9488]" />
+          <Globe className="h-4 w-4 text-[#0E7490]" />
           <h2 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
             Поисковая оптимизация (SEO и Open Graph)
           </h2>
@@ -44,55 +44,55 @@ export function AdminSeoTab({ draft, setDraft, setStatus, onUploadImage }: Admin
 
         <div className="mt-4 space-y-3.5">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">
               Заголовок главной страницы (Title)
             </label>
             <input
               type="text"
               value={seo.homeTitle}
               onChange={(e) => updateSeo({ homeTitle: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base font-semibold sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base font-semibold sm:text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">
               Мета-описание (Description)
             </label>
             <textarea
               rows={2}
               value={seo.homeDescription}
               onChange={(e) => updateSeo({ homeDescription: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">
               Ключевые слова (Keywords)
             </label>
             <input
               type="text"
               value={seo.keywords}
               onChange={(e) => updateSeo({ keywords: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
 
-          <div className="grid gap-3 border-t border-[#EEF2EA] pt-3 sm:grid-cols-2">
+          <div className="grid gap-3 border-t border-[#E2E8F0] pt-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">
                 Open Graph заголовок (og:title)
               </label>
               <input
                 type="text"
                 value={seo.ogTitle}
                 onChange={(e) => updateSeo({ ogTitle: e.target.value })}
-                className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+                className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+              <label className="mb-1 block text-xs font-semibold text-[#64748B]">
                 Open Graph картинка (og:image)
               </label>
               <div className="flex gap-2">
@@ -100,10 +100,10 @@ export function AdminSeoTab({ draft, setDraft, setStatus, onUploadImage }: Admin
                   type="text"
                   value={seo.ogImage}
                   onChange={(e) => updateSeo({ ogImage: e.target.value })}
-                  className="flex-1 rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-xs"
+                  className="flex-1 rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-xs"
                 />
-                <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D4DDD0] bg-[#F1F5F9] px-3 py-2 text-xs font-semibold hover:bg-[#CCFBF1]">
-                  <ImagePlus className="h-4 w-4 text-[#0D9488]" />
+                <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#CBD5E1] bg-[#F1F5F9] px-3 py-2 text-xs font-semibold hover:bg-[#ECFEFF]">
+                  <ImagePlus className="h-4 w-4 text-[#0E7490]" />
                   <span>Фото</span>
                   <input
                     type="file"
@@ -117,33 +117,33 @@ export function AdminSeoTab({ draft, setDraft, setStatus, onUploadImage }: Admin
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#6C7B70]">
+            <label className="mb-1 block text-xs font-semibold text-[#64748B]">
               Open Graph описание (og:description)
             </label>
             <textarea
               rows={2}
               value={seo.ogDescription}
               onChange={(e) => updateSeo({ ogDescription: e.target.value })}
-              className="w-full rounded-xl border border-[#D4DDD0] px-3 py-2 text-base sm:text-sm"
+              className="w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-base sm:text-sm"
             />
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#DCE4D5] bg-white p-4 shadow-2xs sm:p-5">
-        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#6C7B70]">
+      <div className="rounded-2xl border border-[#CBD5E1] bg-white p-4 shadow-2xs sm:p-5">
+        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#64748B]">
           Предпросмотр в поиске Google / Яндекс
         </p>
-        <div className="flex flex-col gap-3 rounded-xl border border-[#EEF2EA] bg-[#FAFBF8] p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-[#FAFBF8] p-4 sm:flex-row sm:items-center">
           <img
             src={assetUrl(seo.ogImage)}
             alt="OG превью"
-            className="h-20 w-28 shrink-0 rounded-lg border border-[#DCE4D5] object-cover"
+            className="h-20 w-28 shrink-0 rounded-lg border border-[#CBD5E1] object-cover"
           />
           <div className="min-w-0">
-            <p className="text-xs text-[#0D9488]">https://теплицы-маркет.бел/</p>
+            <p className="text-xs text-[#0E7490]">https://теплицы-маркет.бел/</p>
             <p className="font-display mt-0.5 text-base font-bold text-[#1a0dab]">{seo.homeTitle}</p>
-            <p className="mt-1 line-clamp-2 text-xs text-[#435247]">{seo.homeDescription}</p>
+            <p className="mt-1 line-clamp-2 text-xs text-[#475569]">{seo.homeDescription}</p>
           </div>
         </div>
       </div>

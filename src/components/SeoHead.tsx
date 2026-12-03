@@ -11,6 +11,8 @@ interface SeoHeadProps {
   canonicalPath: string;
 }
 
+const SITE_ORIGIN = 'https://теплицы-маркет.бел';
+
 function upsertMeta(selector: string, attrName: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector(selector);
   if (!el) {
@@ -41,7 +43,7 @@ export function SeoHead({
   const rawOgImage = ogImage ?? seo?.ogImage ?? '/images/products/tm-hero-greenhouse.jpg';
   const finalOgImage = /^https?:\/\//i.test(rawOgImage)
     ? rawOgImage
-    : `https://Теплицы-маркет${rawOgImage.startsWith('/') ? rawOgImage : `/${rawOgImage}`}`;
+    : `${SITE_ORIGIN}${rawOgImage.startsWith('/') ? rawOgImage : `/${rawOgImage}`}`;
 
   useEffect(() => {
     document.title = finalTitle;
@@ -53,7 +55,7 @@ export function SeoHead({
 
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute('href', `https://Теплицы-маркет${canonicalPath}`);
+      canonical.setAttribute('href', `${SITE_ORIGIN}${canonicalPath}`);
     }
   }, [finalTitle, finalDesc, finalKeywords, finalOgTitle, finalOgDesc, finalOgImage, canonicalPath]);
 

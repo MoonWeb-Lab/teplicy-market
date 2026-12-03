@@ -155,7 +155,7 @@ export function Header() {
               Теплицы<span className="text-[#0E7490]">-маркет</span>
             </span>
             <span className="hidden text-[11px] font-medium text-[#64748B] sm:block">
-              Доставка по 4 областям РБ
+              Интернет-магазин · Доставка по 4 областям РБ
             </span>
           </div>
         </Link>

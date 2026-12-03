@@ -52,7 +52,9 @@ export function Footer() {
                 <span className="font-display block text-xl font-extrabold tracking-tight">
                   {company?.brandName ?? 'Теплицы-маркет'}
                 </span>
-                <span className="text-xs text-[#94A3B8]">Могилев, Минск, Гомель, Витебск</span>
+                <span className="text-xs text-[#94A3B8]">
+                  Интернет-магазин · Могилев, Минск, Гомель, Витебск
+                </span>
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-[#CBD5E1]">
